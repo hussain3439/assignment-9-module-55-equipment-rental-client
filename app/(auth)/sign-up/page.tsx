@@ -16,10 +16,10 @@ type SignUpFormData = {
   email: string
   image: string
   password: string
-  role: "seeker" | "recruiter" | "admin"
+  role: "customer" | "owner" | "admin"
 }
 
-const roles = ["seeker", "recruiter", "admin"] as const
+const roles = ["customer", "owner", "admin"] as const
 
 // Password regex: min 6 characters + 1 uppercase + 1 lowercase + 1 number + 1 special character
 const passwordPattern = "(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{6,}"
@@ -107,7 +107,7 @@ export default function SignUpForm() {
                       type="radio"
                       name="role"
                       value={role}
-                      defaultChecked={role === "seeker"}
+                      defaultChecked={role === "customer"}
                       className="peer sr-only"
                     />
                     <span className="flex h-10 items-center justify-center rounded-lg border border-white/10 text-sm text-neutral-400 capitalize peer-checked:border-[#7a5af8] peer-checked:bg-[#7a5af8]/15 peer-checked:text-white">
