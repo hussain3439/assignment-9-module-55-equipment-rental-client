@@ -1,11 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { Phone, MessageCircle, Search, Play } from "lucide-react"
+import { motion } from "framer-motion"
+import { Search, Play } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import Link from "next/link"
 import Image from "next/image"
 
 type RentalBannerProps = {
@@ -19,11 +19,27 @@ type RentalBannerProps = {
 
 const RENTAL_TYPES = ["Daily", "Weekly", "Monthly Rentals"]
 
+// Simple variants: container staggers its children, each item slides up + fades in
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15 },
+  },
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5 },
+  },
+}
+
 export function Banner({
   youtubeVideoId='peF3guVs01g',
   videoTitle = "Equipment rental video",
-  phone = "+8801XXXXXXXXX",
-  whatsappNumber = "8801XXXXXXXXX",
   onSearch,
 }: RentalBannerProps) {
   const [query, setQuery] = React.useState("")
@@ -38,14 +54,25 @@ export function Banner({
     <section className="w-full overflow-x-hidden bg-emerald-50/60">
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-4 py-8 sm:gap-8 sm:px-6 sm:py-10 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-14">
         {/* Content */}
-        <div className="min-w-0 space-y-4 sm:space-y-5">
-          <h1 className="text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl lg:text-4xl">
+        <motion.div
+          className="min-w-0 space-y-4 sm:space-y-5"
+          variants={containerVariants}
+          initial="hidden"
+          animate="show"
+        >
+          <motion.h1
+            className="text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl lg:text-4xl"
+            variants={itemVariants}
+          >
             Rental Service in Bangladesh
-          </h1>
+          </motion.h1>
 
-          <h2 className="text-base font-semibold sm:text-lg">
+          <motion.h2
+            className="text-base font-semibold sm:text-lg"
+            variants={itemVariants}
+          >
             Rent What You Need. When You Need It.
-          </h2>
+          </motion.h2>
 
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
             Renthobe is a{" "}
@@ -87,13 +114,20 @@ export function Banner({
               aria-label="Search rentals"
               className="h-11 min-w-0 flex-1 border-green-600 bg-white focus-visible:ring-green-600 sm:h-12"
             />
-            <Button
-              type="submit"
-              className="h-11 w-full bg-green-600 px-6 hover:bg-green-700 sm:h-12 sm:w-auto"
+            <motion.div
+              variants={itemVariants}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-block"
             >
-              <Search className="mr-2 h-4 w-4" />
-              Search
-            </Button>
+              <Button
+                type="submit"
+                className="h-11 w-full bg-green-600 px-6 hover:bg-green-700 sm:h-12 sm:w-auto"
+              >
+                <Search className="mr-2 h-4 w-4" />
+                Search
+              </Button>
+            </motion.div>
           </form>
 
           {/* CTAs: side by side on all sizes, full width on tiny screens */}
@@ -115,10 +149,15 @@ export function Banner({
               </Link>
             </Button>
           </div> */}
-        </div>
+        </motion.div>
 
         {/* Video: always 16:9, scales with container */}
-        <div className="mx-auto w-full max-w-2xl min-w-0 overflow-hidden rounded-lg border-2 border-green-600 bg-black shadow-lg sm:border-[3px] lg:max-w-none">
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto w-full max-w-2xl min-w-0 overflow-hidden rounded-lg border-2 border-green-600 bg-black shadow-lg sm:border-[3px] lg:max-w-none"
+        >
           <div className="relative aspect-video w-full">
             {playing ? (
               <iframe
@@ -151,7 +190,7 @@ export function Banner({
               </button>
             )}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

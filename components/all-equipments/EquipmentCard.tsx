@@ -103,7 +103,7 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
 
         {/* View Details */}
         <Link
-          href={_id ? `/equipments/${_id}` : "/all-equipments"}
+          href={_id ? `/all-equipments/${_id}` : "/all-equipments"}
           className="flex w-full items-center justify-center rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
         >
           View Details

@@ -40,23 +40,78 @@ export type MenuItem = {
 // Menus follow the assignment: Customer / Owner / Admin dashboards
 const menuItemsByRole: Record<Role, MenuItem[]> = {
   customer: [
-    { id: "customer-dashboard", name: "Dashboard", url: "/dashboard/customer", icon: LayoutDashboard },
-    { id: "customer-rentals", name: "My Rentals", url: "/dashboard/customer/rentals", icon: CalendarCheck },
-    { id: "customer-favorites", name: "Favorites", url: "/dashboard/customer/favorites", icon: Heart },
+    {
+      id: "customer-dashboard",
+      name: "Dashboard",
+      url: "/dashboard/customer",
+      icon: LayoutDashboard,
+    },
+    {
+      id: "customer-rentals",
+      name: "My Rentals",
+      url: "/dashboard/customer/rentals",
+      icon: CalendarCheck,
+    },
+    {
+      id: "customer-favorites",
+      name: "Favorites",
+      url: "/dashboard/customer/favorites",
+      icon: Heart,
+    },
     { id: "customer-profile", name: "Profile", url: "/profile", icon: User },
   ],
   owner: [
-    { id: "owner-dashboard", name: "Dashboard", url: "/dashboard/owner", icon: LayoutDashboard },
-    { id: "owner-add-equipment", name: "Add Equipment", url: "/dashboard/owner/add-equipment", icon: PackagePlus },
-    { id: "owner-my-equipment", name: "My Equipment", url: "/dashboard/owner/my-equipment", icon: Package },
-    { id: "owner-rentals", name: "My Equipment Rental", url: "/dashboard/owner/rentals", icon: ClipboardList },
+    {
+      id: "owner-dashboard",
+      name: "Dashboard",
+      url: "/dashboard/owner",
+      icon: LayoutDashboard,
+    },
+    {
+      id: "owner-add-equipment",
+      name: "Add Equipment",
+      url: "/dashboard/owner/add-equipment",
+      icon: PackagePlus,
+    },
+    {
+      id: "owner-my-equipment",
+      name: "My Equipment",
+      url: "/dashboard/owner/my-equipment",
+      icon: Package,
+    },
+    {
+      id: "owner-rentals",
+      name: "My Equipment Rental",
+      url: "/dashboard/owner/rentals",
+      icon: ClipboardList,
+    },
     { id: "owner-profile", name: "My Profile", url: "/profile", icon: User },
   ],
   admin: [
-    { id: "admin-dashboard", name: "Dashboard", url: "/dashboard/admin", icon: LayoutDashboard },
-    { id: "admin-users", name: "All Users", url: "/dashboard/admin/users", icon: Users },
-    { id: "admin-equipment", name: "All Equipment", url: "/dashboard/admin/equipment", icon: Package },
-    { id: "admin-rentals", name: "All Rentals", url: "/dashboard/admin/rentals", icon: ClipboardList },
+    {
+      id: "admin-dashboard",
+      name: "Dashboard",
+      url: "/dashboard/admin",
+      icon: LayoutDashboard,
+    },
+    {
+      id: "admin-users",
+      name: "All Users",
+      url: "/dashboard/admin/users",
+      icon: Users,
+    },
+    {
+      id: "admin-equipment",
+      name: "All Equipment",
+      url: "/dashboard/admin/equipment",
+      icon: Package,
+    },
+    {
+      id: "admin-rentals",
+      name: "All Rentals",
+      url: "/dashboard/admin/rentals",
+      icon: ClipboardList,
+    },
     { id: "admin-profile", name: "My Profile", url: "/profile", icon: User },
   ],
 }
@@ -69,7 +124,9 @@ export function DashboardSidebar() {
   const pathname = usePathname()
   const { data: session, isPending } = useSession()
 
-  const role: Role = isRole(session?.user?.role) ? session.user.role : "customer"
+  const role: Role = isRole(session?.user?.role)
+    ? session.user.role
+    : "customer"
   const menuItems = menuItemsByRole[role]
 
   // The dashboard root (e.g. /dashboard/owner) must match exactly,
@@ -90,49 +147,45 @@ export function DashboardSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarMenu>
-        
-{isPending ? (
-  Array.from({ length: 5 }).map((_, i) => (
-    <SidebarMenuItem key={i}>
-      <div className="flex h-8 items-center gap-3 px-2">
-        {/* Icon Skeleton */}
-        <Skeleton className="h-4 w-4 rounded-md" />
+            {isPending ? (
+              Array.from({ length: 5 }).map((_, i) => (
+                <SidebarMenuItem key={i}>
+                  <div className="flex h-8 items-center gap-3 px-2">
+                    {/* Icon Skeleton */}
+                    <Skeleton className="h-4 w-4 rounded-md" />
 
-        {/* Text Skeleton */}
-        <Skeleton
-          className={`h-4 ${
-            i % 2 === 0 ? "w-3/4" : "w-1/2"
-          }`}
-        />
-      </div>
-    </SidebarMenuItem>
-  ))
-) : (
-  <>
-    {menuItems.map((item) => (
-      <SidebarMenuItem key={item.id}>
-        <SidebarMenuButton
-          isActive={isActive(item.url)}
-          render={<Link href={item.url} />}
-        >
-          <item.icon />
-          <span>{item.name}</span>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-    ))}
+                    {/* Text Skeleton */}
+                    <Skeleton
+                      className={`h-4 ${i % 2 === 0 ? "w-3/4" : "w-1/2"}`}
+                    />
+                  </div>
+                </SidebarMenuItem>
+              ))
+            ) : (
+              <>
+                {menuItems.map((item) => (
+                  <SidebarMenuItem key={item.id}>
+                    <SidebarMenuButton
+                      isActive={isActive(item.url)}
+                      render={<Link href={item.url} />}
+                    >
+                      <item.icon />
+                      <span>{item.name}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
 
-    <SidebarMenuItem>
-      <SidebarMenuButton
-        isActive={pathname === "/"}
-        render={<Link href="/" />}
-      >
-        <Home />
-        <span>Home</span>
-      </SidebarMenuButton>
-    </SidebarMenuItem>
-  </>
-)}
-
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    isActive={pathname === "/"}
+                    render={<Link href="/" />}
+                  >
+                    <Home />
+                    <span>Home</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </>
+            )}
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
