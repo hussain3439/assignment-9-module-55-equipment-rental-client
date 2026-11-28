@@ -2,7 +2,7 @@ export type RentalType = "daily" | "weekly" | "monthly"
 export type EquipmentStatus = "pending" | "approved" | "rejected"
 
 export interface Equipment {
-  _id?: string
+  _id: string
   name: string
   description: string
   category: string
@@ -19,4 +19,5 @@ export interface Equipment {
   ownerId: string
   ownerName: string
   ownerEmail: string
+  ownerImage: string
 }

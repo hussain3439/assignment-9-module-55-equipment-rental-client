@@ -25,7 +25,6 @@ import { Textarea } from "@/components/ui/textarea"
 import { postEquipment } from "@/lib/actions/equipment"
 import { useSession } from "@/lib/auth-client"
 import { useRouter } from "next/navigation"
-import { useState } from "react"
 import { toast } from "sonner"
 
 const categories = [
@@ -61,6 +60,7 @@ const AddEquipmentForm = () => {
       ownerId: session?.user?.id,
       ownerName: session?.user?.name,
       ownerEmail: session?.user?.email,
+      ownerImage: session?.user?.image,
     }
     try {
       const result = await postEquipment(equipment as Equipment)
