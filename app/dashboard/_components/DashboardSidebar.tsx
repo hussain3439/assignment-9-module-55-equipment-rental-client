@@ -55,7 +55,7 @@ const menuItemsByRole: Record<Role, MenuItem[]> = {
     {
       id: "customer-favorites",
       name: "Favorites",
-      url: "/dashboard/customer/favorites",
+      url: "/dashboard/customer/my-favorites",
       icon: Heart,
     },
     { id: "customer-profile", name: "Profile", url: "/profile", icon: User },

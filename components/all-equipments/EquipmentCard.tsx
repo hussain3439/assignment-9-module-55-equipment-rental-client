@@ -1,34 +1,25 @@
-
 import Image from "next/image"
 import Link from "next/link"
-import { Heart, MapPin } from "lucide-react"
+import { MapPin } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 
 import type { Equipment } from "@/app/types/type"
+import FavoriteButton from "./FavoriteButton"
 
 interface EquipmentCardProps {
   equipment: Equipment
 }
 
 export function EquipmentCard({ equipment }: EquipmentCardProps) {
-  const {
-    _id,
-    name,
-    category,
-    location,
-    price,
-    rentalType,
-    image,
-    quantity,
-  } = equipment
+  const { _id, name, category, location, price, rentalType, image, quantity } =
+    equipment
 
   const isAvailable = quantity > 0
 
   return (
     <Card className="group overflow-hidden rounded-xl border border-gray-200 bg-white p-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg">
-
       {/* Image Section */}
       <div className="relative h-40 w-full overflow-hidden bg-gray-100">
         <Image
@@ -40,13 +31,14 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
         />
 
         {/* Favourite Icon - UI Only */}
-        <span
-          aria-label="Favourite"
-          title="Add to favourites"
-          className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-white/95 text-gray-600 shadow-sm backdrop-blur transition-colors hover:text-red-500"
-        >
-          <Heart className="size-4" />
-        </span>
+        <FavoriteButton
+          equipmentId={equipment._id}
+          name={equipment.name}
+          image={equipment.image}
+          category={equipment.category}
+          price={equipment.price}
+          location={equipment.location}
+        />
 
         {/* Availability Badge */}
         <Badge
@@ -62,10 +54,9 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
 
       {/* Card Content */}
       <CardContent className="space-y-3 p-4">
-
         {/* Name + Category */}
         <div className="space-y-1">
-          <p className="text-xs font-medium uppercase tracking-wide text-emerald-600">
+          <p className="text-xs font-medium tracking-wide text-emerald-600 uppercase">
             {category}
           </p>
 
@@ -95,7 +86,7 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
 
           <Badge
             variant="outline"
-            className="border-gray-200 bg-gray-50 text-xs font-medium capitalize text-gray-600"
+            className="border-gray-200 bg-gray-50 text-xs font-medium text-gray-600 capitalize"
           >
             {rentalType}
           </Badge>
@@ -108,7 +99,6 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
         >
           View Details
         </Link>
-
       </CardContent>
     </Card>
   )

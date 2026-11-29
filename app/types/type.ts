@@ -44,3 +44,13 @@ export type Booking = {
   paymentStatus: "unpaid" | "paid" | "pending"
   bookingStatus: "pending" | "confirmed" | "cancelled"
 }
+
+export type FavoriteData = {
+  customerId: string;
+  equipmentId: string;
+  name:string
+  image:string
+  category:string
+  price:number
+  location:string
+};
