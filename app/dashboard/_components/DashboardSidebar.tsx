@@ -49,7 +49,7 @@ const menuItemsByRole: Record<Role, MenuItem[]> = {
     {
       id: "customer-rentals",
       name: "My Rentals",
-      url: "/dashboard/customer/rentals",
+      url: "/dashboard/customer/my-rentals",
       icon: CalendarCheck,
     },
     {
