@@ -8,7 +8,7 @@ import { CalendarDays, MapPin, Phone, ShieldCheck } from "lucide-react"
 import { useSession } from "@/lib/auth-client"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
-import { createBookings } from "@/lib/actions/booking"
+import { createBookings, createCheckoutSession } from "@/lib/actions/booking"
 
 // Rental Rate Type
 export type Rate = {
@@ -182,12 +182,20 @@ const BookingCard = ({
 
     try {
       const result = await createBookings(bookingData)
+      console.log("the create booking result is", result)
 
-      if (result) {
-        toast.success("Booking created successfully!")
+      if (result?.insertedId) {
+        const payment = await createCheckoutSession(String(result.insertedId))
+        if (payment?.url) {
+          // Stripe-এর পেমেন্ট পেজে পাঠানো
+          window.location.href = payment.url
+        } else {
+          toast.error(payment?.message || "Could not start payment")
+        }
 
-        form.reset()
-        router.push("/dashboard/customer/my-rentals")
+        // toast.success("Booking created successfully!")
+        // form.reset()
+        // router.push("/dashboard/customer/my-rentals")
       }
     } catch (error) {
       console.error(error)

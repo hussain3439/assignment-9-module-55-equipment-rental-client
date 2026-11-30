@@ -1,14 +1,15 @@
 import Image from "next/image"
 import Link from "next/link"
+
 import { getSingleEquipment } from "@/lib/api/equipment"
 import type { Equipment } from "@/app/types/type"
+
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+
 import { ChevronLeft, Mail, MapPin } from "lucide-react"
 import BookingCard from "../_components/BookingCard"
-
-/* ---------- Helpers ---------- */
 
 function getRentalRates({ price, rentalType }: Equipment) {
   if (rentalType === "daily") {
@@ -18,6 +19,7 @@ function getRentalRates({ price, rentalType }: Equipment) {
       { label: "Monthly", value: price * 30 },
     ]
   }
+
   if (rentalType === "weekly") {
     return [
       { label: "Daily", value: Math.round(price / 7) },
@@ -25,6 +27,7 @@ function getRentalRates({ price, rentalType }: Equipment) {
       { label: "Monthly", value: Math.round((price / 7) * 30) },
     ]
   }
+
   return [
     { label: "Daily", value: Math.round(price / 30) },
     { label: "Weekly", value: Math.round((price / 30) * 7) },
@@ -32,88 +35,56 @@ function getRentalRates({ price, rentalType }: Equipment) {
   ]
 }
 
-const statusStyles: Record<
-  Equipment["status"],
-  { dot: string; label: string }
-> = {
-  approved: { dot: "bg-emerald-500", label: "Approved" },
-  pending: { dot: "bg-amber-500", label: "Pending approval" },
-  rejected: { dot: "bg-red-500", label: "Rejected" },
-}
-
-const capitalize = (text: string) =>
-  text.charAt(0).toUpperCase() + text.slice(1)
-
-/* ---------- Page ---------- */
-
 const EquipmentDetailPage = async ({
   params,
 }: {
   params: Promise<{ equipmentId: string }>
 }) => {
+  // 1. Get equipment ID
   const { equipmentId } = await params
+
+  // 2. Get equipment data
   const equipment = (await getSingleEquipment(equipmentId)) as Equipment
 
-  console.log(equipment)
-  if (!equipment) return
+  // 3. Check equipment
+  if (!equipment) {
+    return <p className="p-10 text-center">Equipment not found!</p>
+  }
 
-  const {
-    name,
-    description,
-    category,
-    location,
-    price,
-    rentalType,
-    quantity,
-    condition,
-    brand,
-    model,
-    image,
-    terms,
-    status,
-    ownerName,
-    ownerEmail,
-    ownerImage,
-  } = equipment
-
-  const isAvailable = quantity > 0
-  const statusStyle = statusStyles[status] ?? statusStyles.pending
   const rates = getRentalRates(equipment)
 
-  // Date input-এর default মান
+  // 4. Check availability
+  const isAvailable = equipment.quantity > 0
+
+  // 5. Get current date and tomorrow
   const now = new Date()
+
   const today = now.toISOString().slice(0, 10)
+
   now.setDate(now.getDate() + 1)
+
   const tomorrow = now.toISOString().slice(0, 10)
 
-  const specs = [
-    { label: "Category", value: category },
-    { label: "Rental type", value: capitalize(rentalType) },
-    { label: "Condition", value: condition },
-    { label: "Brand", value: brand },
-    { label: "Model", value: model },
-    { label: "Available quantity", value: quantity },
-  ]
-
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <main className="min-h-screen bg-slate-50">
       <div className="mx-auto max-w-7xl px-4 py-6">
+        {/* Back Button */}
         <Link
           href="/all-equipments"
-          className="inline-flex items-center gap-1 text-sm font-medium text-emerald-700 hover:underline"
+          className="flex items-center gap-1 text-emerald-700"
         >
-          <ChevronLeft className="size-4" />
+          <ChevronLeft size={18} />
           Back to equipment
         </Link>
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* ---------- Left column ---------- */}
+          {/* Left Side */}
           <div className="space-y-6 lg:col-span-8">
-            {/* Image */}
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-slate-200 shadow-md">
+            {/* Equipment Image */}
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-slate-200">
               <Image
-                src={image}
-                alt={name}
+                src={equipment.image}
+                alt={equipment.name}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 800px"
@@ -121,99 +92,145 @@ const EquipmentDetailPage = async ({
               />
             </div>
 
-            {/* Title block */}
+            {/* Equipment Information */}
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="secondary">{category}</Badge>
-                <Badge variant="outline">{capitalize(rentalType)} rental</Badge>
+              <div className="flex flex-wrap gap-2">
+                <Badge variant="secondary">{equipment.category}</Badge>
+
+                <Badge variant="outline">{equipment.rentalType} rental</Badge>
+
                 <Badge
                   className={
                     isAvailable
-                      ? "bg-emerald-100 text-emerald-700 hover:bg-emerald-100"
-                      : "bg-red-100 text-red-700 hover:bg-red-100"
+                      ? "bg-emerald-100 text-emerald-700"
+                      : "bg-red-100 text-red-700"
                   }
                 >
                   {isAvailable ? "Available" : "Out of stock"}
                 </Badge>
-                <span className="flex items-center gap-1.5 text-sm text-slate-500">
-                  <span className={`size-2 rounded-full ${statusStyle.dot}`} />
-                  {statusStyle.label}
-                </span>
+
+                <Badge variant="outline">{equipment.status}</Badge>
               </div>
 
-              <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
-                {name}
+              <h1 className="text-3xl font-bold md:text-4xl">
+                {equipment.name}
               </h1>
 
-              <p className="flex items-center gap-1.5 text-slate-600">
-                <MapPin className="size-4 text-emerald-600" />
-                {location}
+              <p className="flex items-center gap-2 text-slate-600">
+                <MapPin size={17} />
+                {equipment.location}
               </p>
             </div>
 
             {/* Description */}
-            <Section title="Description">
-              <p className="leading-relaxed text-slate-600">
-                {description || "No description available for this equipment."}
-              </p>
-            </Section>
+            <Card>
+              <CardHeader>
+                <CardTitle>Description</CardTitle>
+              </CardHeader>
+
+              <CardContent>
+                <p className="leading-relaxed text-slate-600">
+                  {equipment.description || "No description available."}
+                </p>
+              </CardContent>
+            </Card>
 
             {/* Specifications */}
-            <Section title="Specifications">
-              <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {specs.map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="rounded-lg border bg-slate-50 px-4 py-3"
-                  >
-                    <dt className="text-xs text-slate-500">{spec.label}</dt>
-                    <dd className="mt-0.5 font-medium">{spec.value}</dd>
+            <Card>
+              <CardHeader>
+                <CardTitle>Specifications</CardTitle>
+              </CardHeader>
+
+              <CardContent>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <p className="text-sm text-slate-500">Category</p>
+                    <p className="font-medium">{equipment.category}</p>
                   </div>
-                ))}
-              </dl>
-            </Section>
 
-            {/* Owner */}
-            <Section title="Owner information">
-              <div className="flex items-center gap-4">
-                <Avatar className="size-14">
-                  <AvatarImage
-                    src={ownerImage}
-                    alt={ownerName}
-                    className="object-cover"
-                  />
-                  <AvatarFallback>
-                    {ownerName?.charAt(0).toUpperCase() || "O"}
-                  </AvatarFallback>
-                </Avatar>
-                <div>
-                  <p className="font-semibold">
-                    {ownerName || "Unknown owner"}
-                  </p>
-                  <p className="flex items-center gap-1.5 text-sm text-slate-500">
-                    <Mail className="size-3.5" />
-                    {ownerEmail || "No email provided"}
-                  </p>
+                  <div>
+                    <p className="text-sm text-slate-500">Rental Type</p>
+                    <p className="font-medium">{equipment.rentalType}</p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm text-slate-500">Condition</p>
+                    <p className="font-medium">{equipment.condition}</p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm text-slate-500">Brand</p>
+                    <p className="font-medium">{equipment.brand}</p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm text-slate-500">Model</p>
+                    <p className="font-medium">{equipment.model}</p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm text-slate-500">Available Quantity</p>
+                    <p className="font-medium">{equipment.quantity}</p>
+                  </div>
                 </div>
-              </div>
-            </Section>
+              </CardContent>
+            </Card>
 
-            {/* Terms */}
-            <Section title="Rental terms & conditions">
-              <p className="text-sm leading-relaxed text-slate-600">
-                {terms || "No specific terms provided by the owner."}
-              </p>
-            </Section>
+            {/* Owner Information */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Owner Information</CardTitle>
+              </CardHeader>
+
+              <CardContent>
+                <div className="flex items-center gap-4">
+                  <Avatar className="size-14">
+                    <AvatarImage
+                      src={equipment.ownerImage}
+                      alt={equipment.ownerName}
+                    />
+
+                    <AvatarFallback>
+                      {equipment.ownerName?.charAt(0) || "O"}
+                    </AvatarFallback>
+                  </Avatar>
+
+                  <div>
+                    <p className="font-semibold">
+                      {equipment.ownerName || "Unknown owner"}
+                    </p>
+
+                    <p className="flex items-center gap-2 text-sm text-slate-500">
+                      <Mail size={15} />
+                      {equipment.ownerEmail || "No email available"}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Rental Terms */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Rental Terms & Conditions</CardTitle>
+              </CardHeader>
+
+              <CardContent>
+                <p className="text-sm leading-relaxed text-slate-600">
+                  {equipment.terms || "No terms provided."}
+                </p>
+              </CardContent>
+            </Card>
           </div>
 
-          {/* ---------- Right column ---------- */}
+          {/* Right Side - Booking */}
           <aside className="lg:col-span-4">
-            <div className="lg:sticky lg:top-24">
+            <div className="sticky top-24">
               <BookingCard
-                price={price}
-                rentalType={rentalType}
+                price={equipment.price}
+                rentalType={equipment.rentalType}
+                quantity={equipment.quantity}
                 rates={rates}
-                quantity={quantity}
                 today={today}
                 tomorrow={tomorrow}
                 equipmentId={equipment._id}
@@ -224,25 +241,6 @@ const EquipmentDetailPage = async ({
         </div>
       </div>
     </main>
-  )
-}
-
-/* ---------- Small reusable pieces ---------- */
-
-function Section({
-  title,
-  children,
-}: {
-  title: string
-  children: React.ReactNode
-}) {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">{title}</CardTitle>
-      </CardHeader>
-      <CardContent>{children}</CardContent>
-    </Card>
   )
 }
 

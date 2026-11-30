@@ -10,6 +10,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { PackageOpen } from "lucide-react"
 import type { Booking } from "@/app/types/type"
+import { PayNowButton } from "./PayNowButton"
 
 /* ---------- Helpers ---------- */
 
@@ -87,6 +88,8 @@ export function MyRentalsTable({ rentals }: { rentals: Booking[] }) {
               <TableHead className="text-right">Total Amount</TableHead>
               <TableHead>Payment Status</TableHead>
               <TableHead className="pr-6">Booking Status</TableHead>
+
+              <TableHead className="pr-6 text-right">Action</TableHead>
             </TableRow>
           </TableHeader>
 
@@ -113,6 +116,15 @@ export function MyRentalsTable({ rentals }: { rentals: Booking[] }) {
                 </TableCell>
                 <TableCell className="pr-6">
                   <StatusBadge status={rental.bookingStatus} />
+                </TableCell>
+                {/* pay button */}
+                <TableCell className="pr-6 text-right">
+                  {rental.paymentStatus === "unpaid" &&
+                  rental.bookingStatus !== "cancelled" ? (
+                    <PayNowButton bookingId={rental._id} />
+                  ) : (
+                    <span className="text-sm text-slate-400">-</span>
+                  )}
                 </TableCell>
               </TableRow>
             ))}
