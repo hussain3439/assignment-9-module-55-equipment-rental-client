@@ -156,7 +156,6 @@ const MyFavoritesTable = ({ favorites }: { favorites: Favorite[] }) => {
                 <TableCell className="pr-6">
                   <div className="flex justify-end gap-2">
                     <Button
-                      asChild
                       size="icon"
                       variant="outline"
                       title="View details"

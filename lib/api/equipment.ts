@@ -1,4 +1,4 @@
-import { Equipment } from "@/app/types/type"
+import { Equipment, EquipmentResponse } from "@/app/types/type"
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
 
@@ -8,7 +8,7 @@ export const getEquipments = async (email: string):Promise<Equipment[]> => {
   return res.json()
 }
 
-export const getAllEquipments = async(query = ''):Promise<Equipment[]> => {
+export const getAllEquipments = async(query = ''):Promise<EquipmentResponse> => {
     const res = await fetch(`${BASE_URL}/equipments?${query}`)
     return res.json();
 }

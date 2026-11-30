@@ -48,12 +48,12 @@ export function FilterSidebar() {
     } else {
       params.set(name, value)
     }
-
+    // 1 pagination:  Filter পরিবর্তন হলে প্রথম Page থেকে শুরু
+    params.set("page", "1")
     router.push(`/all-equipments?${params.toString()}`)
   }
 
   // Price range handler
-
   const handlePriceFilter = () => {
     const min = Number(minPrice)
     const max = Number(maxPrice)
@@ -83,7 +83,8 @@ export function FilterSidebar() {
     } else {
       params.delete("maxPrice")
     }
-
+    // 1 pagination: Filter পরিবর্তন হলে প্রথম Page থেকে শুরু
+    params.set("page", "1")
     router.push(`/all-equipments?${params.toString()}`)
   }
 

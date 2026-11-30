@@ -5,18 +5,39 @@ import { FilterSidebar } from "@/components/all-equipments/FilterSidebar"
 import { SearchBar } from "@/components/all-equipments/SearchBar"
 import { EquipmentCard } from "@/components/all-equipments/EquipmentCard"
 import { getAllEquipments } from "@/lib/api/equipment"
+import PaginationPage from "@/components/shared/Pagination"
 
-export default async function AllEquipmentsPage({searchParams}:{searchParams: Promise<{ [key: string]: string | string[] | undefined }>}) {
- const search = await searchParams;
- const urlSearch = new URLSearchParams(search as Record<string, string>);
- const query = urlSearch.toString();
+export default async function AllEquipmentsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
+  const search = await searchParams
 
- console.log(query, 'the params is') 
+  // 1 pagination: Current Page
+  const page = Number(search.page) || 1
 
-  const equipments = await getAllEquipments(query)
+  const urlSearch = new URLSearchParams(search as Record<string, string>)
+
+  // 2 pagination:
+  urlSearch.set("page", String(page))
+  urlSearch.set("limit", "6")
+
+  // 3 pagination Link-এর জন্য বর্তমান Page বাদ দিয়ে বাকি Filter রাখব
+  const paginationSearch = new URLSearchParams(urlSearch)
+  paginationSearch.delete("page")
+
+  const query = urlSearch.toString()
+
+  // console.log(query, "the params is")
+
+  const result = await getAllEquipments(query)
   // console.log(equipments, "the equipments data is")
-  // Only approved equipment should be displayed
-  console.log(equipments,'all equipments data is')
+
+  const equipments = result.equipments // age result theke array paitam ekhon pagination object pabo; backend theke object pathano hocche,
+  const pagination = result.pagination
+
+  console.log(equipments, "all equipments data is")
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -35,7 +56,7 @@ export default async function AllEquipmentsPage({searchParams}:{searchParams: Pr
 
           {/* Search UI */}
           <div className="mb-6">
-            <SearchBar/>
+            <SearchBar />
           </div>
 
           {/* Sidebar + Equipment Results */}
@@ -68,6 +89,13 @@ export default async function AllEquipmentsPage({searchParams}:{searchParams: Pr
                   ))}
                 </div>
               )}
+
+              {/* Pagination */}
+              <PaginationPage
+                currentPage={pagination.page}
+                totalPages={pagination.totalPages}
+                query={paginationSearch.toString()}
+              />
             </div>
           </div>
         </div>

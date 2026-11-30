@@ -28,17 +28,15 @@ export function EquipmentListSort() {
     } else {
       params.set("sort", value)
     }
-
+    // 1 pagination:  Sorting change হলে প্রথম Page থেকে শুরু
+    params.set("page", "1")
     router.push(`/all-equipments?${params.toString()}`)
   }
 
   return (
     <div className="flex items-center gap-2">
       <ListSortAscending className="size-5 shrink-0 text-gray-400" />
-      <Select
-        value={searchParams.get("sort")}
-        onValueChange={handleSortChange}
-      >
+      <Select value={searchParams.get("sort")} onValueChange={handleSortChange}>
         <SelectTrigger className="h-10 w-64 border-[#e5e5e5] bg-white text-[#0f172a] focus:border-[#7a5af8]">
           <SelectValue placeholder="Sort by" />
         </SelectTrigger>

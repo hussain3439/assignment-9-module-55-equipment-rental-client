@@ -21,6 +21,19 @@ export interface Equipment {
   ownerEmail: string
   ownerImage: string
 }
+export interface Pagination {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export interface EquipmentResponse {
+  success: boolean;
+  equipments: Equipment[];
+  pagination: Pagination;
+}
+
 export type BookingData = {
   customerId: string
   customerName: string
