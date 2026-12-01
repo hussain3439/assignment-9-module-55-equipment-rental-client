@@ -1,165 +1,209 @@
 import Link from "next/link"
-import { CheckCircle2, XCircle, CalendarDays, Package, Receipt } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
+import { headers } from "next/headers"
+import Stripe from "stripe"
+import { stripe } from "@/lib/stripe"
+import { auth } from "@/lib/auth"
+import { getBookingDetail } from "@/lib/actions/booking"
 
-type Props = {
+type SuccessPageProps = {
   searchParams: Promise<{ session_id?: string }>
 }
 
-type PaymentResult = {
-  paid: boolean
-  amount: number
-  email: string
-  sessionId: string
-  booking: {
-    _id: string
-    equipmentName: string
-    startDate: string
-    endDate: string
-    rentalDays: number
-    quantity: number
-    totalAmount: number
-    paidAt?: string
-  } | null
-}
-
-// 2026-12-01 -> "1 Dec 2026"
-function formatDate(dateString: string) {
-  return new Date(dateString).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  })
-}
-
-// Receipt-এর এক লাইন (বাম দিকে নাম, ডান দিকে মান)
-function Row({ label, value }: { label: string; value: React.ReactNode }) {
+// ছোট একটা error দেখানোর কম্পোনেন্ট
+function Message({ text }: { text: string }) {
   return (
-    <div className="flex items-start justify-between gap-4 text-sm">
-      <span className="text-slate-500">{label}</span>
-      <span className="text-right font-medium text-slate-900">{value}</span>
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4">
+      <p className="text-gray-600">{text}</p>
+      <Link href="/dashboard" className="rounded-lg bg-black px-4 py-2 text-white">
+        Go to Dashboard
+      </Link>
     </div>
   )
 }
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL //http://localhost:5000 
 
-export default async function PaymentSuccessPage({ searchParams }: Props) {
+export default async function PaymentSuccessPage({ searchParams }: SuccessPageProps) {
   const { session_id } = await searchParams
 
-  let result: PaymentResult | null = null
-
-  if (session_id) {
-    try {
-      const res = await fetch(
-        `${BASE_URL}/verify-payment?session_id=${session_id}`,
-        { cache: "no-store" }
-      )
-      const data = await res.json()
-      if (data.success) result = data
-    } catch (error) {
-      console.error(error)
-    }
+  // 1. session_id আছে কিনা
+  if (!session_id) {
+    return <Message text="Invalid payment session." />
   }
 
-  /* ---------- পেমেন্ট নিশ্চিত হয়নি ---------- */
-  if (!result?.paid) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
-        <div className="w-full max-w-md rounded-2xl border bg-white p-10 text-center shadow-lg">
-          <XCircle className="mx-auto size-16 text-red-500" />
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">
-            Payment not confirmed
-          </h1>
-          <p className="mt-2 text-sm text-slate-500">
-            We could not verify your payment. If money was deducted, please
-            contact support.
-          </p>
-          <Button  className="mt-6 w-full">
-            <Link href="/dashboard/customer/my-rentals">Back to My Rentals</Link>
-          </Button>
-        </div>
-      </div>
-    )
+  // 2. লগইন আছে কিনা
+  const userSession = await auth.api.getSession({ headers: await headers() })
+  if (!userSession?.user) {
+    return <Message text="Please login to view this page." />
   }
 
-  const { booking } = result
+  // 3. Stripe থেকে আসল session আনো (কার্ড ও রসিদসহ)
+  let session: Stripe.Checkout.Session
+  try {
+    session = await stripe.checkout.sessions.retrieve(session_id, {
+      expand: ["payment_intent.latest_charge", "payment_intent.payment_method"],
+    })
+  } catch (error) {
+    console.error("Retrieve session error:", error)
+    return <Message text="Payment session not found." />
+  }
 
-  /* ---------- সফল পেমেন্ট ---------- */
+  // 4. Ownership check: অন্যের পেমেন্ট দেখা যাবে না
+  if (session.metadata?.customerId !== userSession.user.id) {
+    return <Message text="You are not allowed to view this payment." />
+  }
+
+  // 5. পেমেন্টের তথ্য
+  const isPaid = session.payment_status === "paid"
+  const amount = (session.amount_total ?? 0) / 100
+  const currency = (session.currency ?? "usd").toUpperCase()
+  const paidAt = new Date(session.created * 1000).toLocaleString("en-US", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  })
+
+  const paymentIntent = session.payment_intent as Stripe.PaymentIntent | null
+  const transactionId = paymentIntent?.id
+  const charge = paymentIntent?.latest_charge as Stripe.Charge | null
+  const receiptUrl = charge?.receipt_url
+  const paymentMethod = paymentIntent?.payment_method as Stripe.PaymentMethod | null
+  const card = paymentMethod?.card
+
+  
+  // 6. বুকিংয়ের তথ্য (আমাদের backend থেকে)
+  const bookingId = session.metadata?.bookingId
+  const bookingResult = bookingId ? await getBookingDetail(bookingId) : null
+  const booking = bookingResult?.success ? bookingResult.booking : null
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
-      <div className="w-full max-w-lg overflow-hidden rounded-2xl border bg-white shadow-lg">
+    <div className="min-h-screen bg-gray-50 px-4 py-10">
+      <div className="mx-auto max-w-2xl space-y-6">
         {/* Header */}
-        <div className="bg-emerald-50 px-8 py-8 text-center">
-          <CheckCircle2 className="mx-auto size-16 text-emerald-600" />
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">
-            Payment Successful!
+        <div className="rounded-2xl border bg-white p-8 text-center shadow-sm">
+          <div
+            className={`mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full text-3xl ${
+              isPaid ? "bg-green-100 text-green-600" : "bg-yellow-100 text-yellow-600"
+            }`}
+          >
+            {isPaid ? "✓" : "!"}
+          </div>
+
+          <h1 className="text-2xl font-bold text-gray-900">
+            {isPaid ? "Payment Successful" : "Payment Not Completed"}
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Thank you! Your booking is confirmed.
+
+          <p className="mt-2 text-gray-500">
+            {isPaid
+              ? "Thank you! Your payment has been received."
+              : "We could not confirm your payment yet. If money was deducted, please wait a few minutes and check your dashboard."}
           </p>
-          <p className="mt-4 text-4xl font-bold text-emerald-700">
-            ${result.amount.toFixed(2)}
-          </p>
+
+          {isPaid && (
+            <p className="mt-4 text-3xl font-bold text-gray-900">
+              ${amount.toFixed(2)}{" "}
+              <span className="text-base font-medium text-gray-500">{currency}</span>
+            </p>
+          )}
         </div>
 
-        <div className="space-y-6 p-8">
-          {/* Booking details */}
-          {booking && (
-            <div className="space-y-3">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <Package className="size-4" />
-                Booking Details
-              </h2>
-              <Row label="Equipment" value={booking.equipmentName} />
-              <Row
-                label="Rental Period"
-                value={
-                  <span className="inline-flex items-center gap-1">
-                    <CalendarDays className="size-3.5" />
-                    {formatDate(booking.startDate)} -{" "}
-                    {formatDate(booking.endDate)}
-                  </span>
-                }
-              />
-              <Row label="Duration" value={`${booking.rentalDays} days`} />
-              <Row label="Quantity" value={booking.quantity} />
+        {/* Payment details */}
+        <div className="rounded-2xl border bg-white p-6 shadow-sm">
+          <h2 className="mb-4 text-lg font-semibold text-gray-900">Payment Details</h2>
+          <div className="space-y-3 text-sm">
+            <div className="flex justify-between">
+              <span className="text-gray-500">Date</span>
+              <span className="font-medium">{paidAt}</span>
             </div>
-          )}
-
-          <Separator />
-
-          {/* Payment details */}
-          <div className="space-y-3">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-              <Receipt className="size-4" />
-              Payment Details
-            </h2>
-            <Row label="Status" value="Paid" />
-            <Row label="Email" value={result.email} />
-            {booking?.paidAt && (
-              <Row label="Paid on" value={formatDate(booking.paidAt)} />
-            )}
-            <Row
-              label="Reference"
-              value={
-                <span className="font-mono text-xs">
-                  {result.sessionId.slice(-10).toUpperCase()}
+            {card && (
+              <div className="flex justify-between">
+                <span className="text-gray-500">Payment Method</span>
+                <span className="font-medium capitalize">
+                  {card.brand} •••• {card.last4}
                 </span>
-              }
-            />
+              </div>
+            )}
+            <div className="flex justify-between">
+              <span className="text-gray-500">Email</span>
+              <span className="font-medium">{session.customer_details?.email}</span>
+            </div>
+            {transactionId && (
+              <div className="flex justify-between gap-4">
+                <span className="text-gray-500">Transaction ID</span>
+                <span className="break-all text-right font-mono text-xs">
+                  {transactionId}
+                </span>
+              </div>
+            )}
           </div>
 
-          {/* Buttons */}
-          <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-            <Button className="flex-1 bg-emerald-600 hover:bg-emerald-700">
-              <Link href="/dashboard/customer/my-rentals">View My Rentals</Link>
-            </Button>
-            <Button variant="outline" className="flex-1">
-              <Link href="/equipments">Browse More Equipment</Link>
-            </Button>
+          {receiptUrl && (
+            <a
+              href={receiptUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block text-sm font-medium text-blue-600 hover:underline"
+            >
+              View / Download Receipt
+            </a>
+          )}
+        </div>
+
+        {/* Booking summary */}
+        {booking && (
+          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <h2 className="mb-4 text-lg font-semibold text-gray-900">Booking Summary</h2>
+            <div className="space-y-3 text-sm">
+              <div className="flex justify-between">
+                <span className="text-gray-500">Booking ID</span>
+                <span className="font-mono text-xs">{booking._id}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-500">Equipment</span>
+                <span className="font-medium">{booking.equipmentName}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-500">Quantity</span>
+                <span className="font-medium">{booking.quantity}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-gray-500">Rental Period</span>
+                <span className="font-medium">
+                  {booking.startDate} to {booking.endDate} ({booking.rentalDays} day
+                  {booking.rentalDays > 1 ? "s" : ""})
+                </span>
+              </div>
+              <div className="flex justify-between gap-4">
+                <span className="text-gray-500">Delivery Address</span>
+                <span className="text-right font-medium">{booking.deliveryAddress}</span>
+              </div>
+            </div>
           </div>
+        )}
+
+        {/* What's next */}
+        {isPaid && (
+          <div className="rounded-2xl border bg-blue-50 p-6">
+            <h2 className="mb-2 text-lg font-semibold text-gray-900">What happens next?</h2>
+            <ul className="list-inside list-disc space-y-1 text-sm text-gray-700">
+              <li>The equipment owner will review and confirm your booking.</li>
+              <li>You can track the status from your dashboard.</li>
+              <li>A receipt has been sent to your email.</li>
+            </ul>
+          </div>
+        )}
+
+        {/* Buttons */}
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Link
+            href="/dashboard/customer/my-rentals"
+            className="flex-1 rounded-lg bg-black px-4 py-2 text-center text-white"
+          >
+            My Rentals
+          </Link>
+          <Link
+            href="/all-equipments"
+            className="flex-1 rounded-lg border bg-white px-4 py-2 text-center text-gray-900"
+          >
+            Browse More Equipment
+          </Link>
         </div>
       </div>
     </div>
