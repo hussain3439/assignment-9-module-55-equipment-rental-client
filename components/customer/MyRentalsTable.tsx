@@ -8,18 +8,18 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { PackageOpen } from "lucide-react"
+import { ArrowUpRight, CreditCard, PackageOpen } from "lucide-react"
 import type { Booking } from "@/app/types/type"
-// import { PayNowButton } from "./PayNowButton"
+import Link from "next/link"
 
-/* ---------- Helpers ---------- */
+/* ---------- Helpers for dat formating ---------- */
 
 function formatDate(dateString: string) {
   return new Date(dateString).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
     year: "numeric",
-    timeZone: "UTC", // timezone-এর কারণে তারিখ এক দিন সরে যাওয়া আটকায়
+    timeZone: "UTC", // timezone
   })
 }
 
@@ -28,7 +28,6 @@ function formatMoney(amount: number) {
   return `$${new Intl.NumberFormat("en-BD").format(amount)}`
 }
 
-// প্রতিটা status-এর রঙ (dot = ছোট গোল দাগ)
 const statusStyles: Record<string, { badge: string; dot: string }> = {
   unpaid: { badge: "bg-red-50 text-red-700", dot: "bg-red-500" },
   paid: { badge: "bg-green-50 text-green-700", dot: "bg-green-500" },
@@ -54,7 +53,6 @@ function StatusBadge({ status }: { status: string }) {
 /* ---------- Component ---------- */
 
 export function MyRentalsTable({ rentals }: { rentals: Booking[] }) {
-  // Booking না থাকলে
   if (rentals.length === 0) {
     return (
       <Card>
@@ -76,7 +74,7 @@ export function MyRentalsTable({ rentals }: { rentals: Booking[] }) {
         <Badge variant="secondary">{rentals.length} total</Badge>
       </CardHeader>
 
-      {/* ছোট স্ক্রিনে পাশে স্ক্রল হবে */}
+      {/* for scrolling */}
       <CardContent className="overflow-x-auto p-0">
         <Table>
           <TableHeader>
@@ -99,33 +97,41 @@ export function MyRentalsTable({ rentals }: { rentals: Booking[] }) {
                 <TableCell className="pl-6 font-medium text-slate-900">
                   {rental.equipmentName}
                 </TableCell>
-                <TableCell className="text-slate-600">
-                  {formatDate(rental.startDate)}
-                </TableCell>
-                <TableCell className="text-slate-600">
-                  {formatDate(rental.endDate)}
-                </TableCell>
-                <TableCell className="text-slate-600">
-                  {formatDate(rental.createdAt)}
-                </TableCell>
-                <TableCell className="text-right font-semibold text-slate-900">
+
+                <TableCell>{formatDate(rental.startDate)}</TableCell>
+
+                <TableCell>{formatDate(rental.endDate)}</TableCell>
+
+                <TableCell>{formatDate(rental.createdAt)}</TableCell>
+
+                <TableCell className="text-right font-semibold">
                   {formatMoney(rental.totalAmount)}
                 </TableCell>
+
                 <TableCell>
                   <StatusBadge status={rental.paymentStatus} />
                 </TableCell>
-                <TableCell className="pr-6">
+
+                <TableCell>
                   <StatusBadge status={rental.bookingStatus} />
                 </TableCell>
-                {/* pay button */}
-                {/* <TableCell className="pr-6 text-right">
+
+                {/* Action column */}
+                <TableCell className="pr-6 text-right">
                   {rental.paymentStatus === "unpaid" &&
                   rental.bookingStatus !== "cancelled" ? (
-                    // <PayNowButton bookingId={rental._id} />
+                    <Link
+                      href={`/payments/${rental._id}`}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 transition-colors hover:border-violet-300 hover:bg-violet-100"
+                    >
+                      <CreditCard className="size-3.5" />
+                      Pay Now
+                      <ArrowUpRight className="size-3.5" />
+                    </Link>
                   ) : (
-                    <span className="text-sm text-slate-400">-</span>
+                    <span className="text-sm text-slate-400">—</span>
                   )}
-                </TableCell> */}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

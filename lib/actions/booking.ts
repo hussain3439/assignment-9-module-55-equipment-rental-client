@@ -26,13 +26,4 @@ export const getBookingDetail = async (bookingId: string) => {
   return res.json()
 }
 
-// stripe
-// export const createCheckoutSession = async (bookingId: string) => {
-//   const res = await fetch(`${BASE_URL}/create-checkout-session`, {
-//     method: "POST",
-//     headers: { "Content-Type": "application/json" },
-//     body: JSON.stringify({ bookingId }), // object response
-//   })
 
-//   return res.json()
-// }

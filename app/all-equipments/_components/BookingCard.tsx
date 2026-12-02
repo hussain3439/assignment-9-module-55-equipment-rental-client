@@ -88,6 +88,10 @@ const BookingCard = ({
       return "Quantity must be at least 1"
     }
 
+    if (qty > 100) {
+      return "You can book a maximum of 100 items"
+    }
+
     if (qty > quantity) {
       return `Only ${quantity} items are available`
     }
@@ -100,15 +104,15 @@ const BookingCard = ({
 
   const rentalDays = getRentalDays(startDate, endDate)
 
-  // কত দিনে এক পিরিয়ড
+  // koto dine 1 period
   const periodDays =
     rentalType === "daily" ? 1 : rentalType === "weekly" ? 7 : 30
-  // ১ দিনের দাম (এখানে গোল করছি না)
+  // 1 din er price
   const pricePerDay = price / periodDays
 
   const qtyNumber = Number(selectedQuantity)
 
-  // Total = ১ দিনের দাম × দিন × quantity, শেষে গোল
+  // Total = 1 diner price * days * quantity
   const totalDue =
     dateError || quantityError
       ? 0
@@ -182,10 +186,11 @@ const BookingCard = ({
 
     try {
       const result = await createBookings(bookingData)
-      console.log("the create booking result is", result)
 
-      if (result?.insertedId) {
+      if (result?.success && result?.insertedId) {
         router.push(`/payments/${result.insertedId}`)
+      } else {
+        toast.error(result?.message || "Booking failed")
       }
     } catch (error) {
       console.error(error)

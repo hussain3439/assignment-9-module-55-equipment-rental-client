@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server"
 import { headers } from "next/headers"
 import { stripe } from "@/lib/stripe"
-import { auth } from "@/lib/auth" // আপনার BetterAuth ফাইল
+import { auth } from "@/lib/auth" 
 import { getBookingDetail } from "@/lib/actions/booking"
 
 export async function POST(request: Request) {
   try {
-    // 1. লগইন করা ইউজার আছে কিনা
+    // 1. login user ache ki na
     const session = await auth.api.getSession({
       headers: await headers(),
     })
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       )
     }
 
-    // 2. bookingId নাও
+    // 2. bookingId take
     const { bookingId } = await request.json()
 
     if (!bookingId) {
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       )
     }
 
-    // 3. আসল booking আনো
+    // 3. take original booking id
     const result = await getBookingDetail(bookingId)
 
     if (!result.success || !result.booking) {
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
 
     const booking = result.booking
 
-    // 4. Ownership check: অন্যের booking-এ পেমেন্ট নয়
+    // 4. Ownership check:
     if (booking.customerId !== session.user.id) {
       return NextResponse.json(
         { message: "You cannot pay for this booking" },
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
       )
     }
 
-    // 6. Amount check (Stripe-এ সর্বনিম্ন $0.50)
+    // 6. Amount check er niche hobe na
     const amountInCents = Math.round(booking.totalAmount * 100)
 
     if (!Number.isFinite(amountInCents) || amountInCents < 50) {
@@ -73,10 +73,10 @@ export async function POST(request: Request) {
       )
     }
 
-    // 7. সাইটের URL
+    // 7. site url
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
-    // 8. metadata একবার বানিয়ে দুই জায়গায় ব্যবহার
+    // 8. metadata reuse
     const metadata = {
       bookingId: booking._id.toString(),
       customerId: booking.customerId,
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
       mode: "payment",
       customer_email: booking.customerEmail,
       client_reference_id: booking._id.toString(),
-      expires_at: Math.floor(Date.now() / 1000) + 30 * 60, // ৩০ মিনিট
+      expires_at: Math.floor(Date.now() / 1000) + 30 * 60, // ৩০ munites
 
       line_items: [
         {
@@ -119,7 +119,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ url: checkoutSession.url })
   } catch (err) {
-    // আসল error শুধু সার্ভারের লগে
+    // error only server log
     console.error("Checkout session error:", err)
 
     return NextResponse.json(

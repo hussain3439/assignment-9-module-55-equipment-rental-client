@@ -14,6 +14,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import DeleteEquipment from "./DeleteEquipment"
+import { useRouter } from "next/navigation"
+import UpdateEquipment from "./UpdateEquipment"
 
 type EquipmentTableProps = {
   equipments: Equipment[]
@@ -40,13 +43,12 @@ const statusStyles: Record<string, { badge: string; dot: string }> = {
 
 export function EquipmentTable({ equipments }: EquipmentTableProps) {
   // Empty handler functions — fill these in with your own logic later
-  const handleUpdate = (id?: string) => {
+  const router = useRouter()
+  const handleUpdate = () => {
     // TODO: implement update
   }
 
-  const handleDelete = (id?: string) => {
-    // TODO: implement delete
-  }
+ 
 
   return (
     <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
@@ -168,32 +170,15 @@ export function EquipmentTable({ equipments }: EquipmentTableProps) {
                           variant="ghost"
                           title="View Details"
                         >
-                          <Link href={`/equipments/${equipment._id}`}>
+                          <Link href={`/all-equipments/${equipment._id}`}>
                             <Eye className="h-4 w-4" />
                             <span className="sr-only">View Details</span>
                           </Link>
                         </Button>
 
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          title="Update"
-                          onClick={() => handleUpdate(equipment._id)}
-                        >
-                          <Pencil className="h-4 w-4" />
-                          <span className="sr-only">Update</span>
-                        </Button>
+                        <UpdateEquipment equipment={equipment} />
 
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          title="Delete"
-                          className="text-red-600 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950"
-                          onClick={() => handleDelete(equipment._id)}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                          <span className="sr-only">Delete</span>
-                        </Button>
+                        <DeleteEquipment equipmentId={equipment._id} />
                       </div>
                     </TableCell>
                   </TableRow>

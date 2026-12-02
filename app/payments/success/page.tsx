@@ -4,12 +4,13 @@ import Stripe from "stripe"
 import { stripe } from "@/lib/stripe"
 import { auth } from "@/lib/auth"
 import { getBookingDetail } from "@/lib/actions/booking"
+import { verifyStripePayment } from "@/lib/actions/payment"
 
 type SuccessPageProps = {
   searchParams: Promise<{ session_id?: string }>
 }
 
-// ছোট একটা error দেখানোর কম্পোনেন্ট
+// small error component
 function Message({ text }: { text: string }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4">
@@ -24,18 +25,18 @@ function Message({ text }: { text: string }) {
 export default async function PaymentSuccessPage({ searchParams }: SuccessPageProps) {
   const { session_id } = await searchParams
 
-  // 1. session_id আছে কিনা
+  // 1. session_id have or not
   if (!session_id) {
     return <Message text="Invalid payment session." />
   }
 
-  // 2. লগইন আছে কিনা
+  // 2. loggin or not
   const userSession = await auth.api.getSession({ headers: await headers() })
   if (!userSession?.user) {
     return <Message text="Please login to view this page." />
   }
 
-  // 3. Stripe থেকে আসল session আনো (কার্ড ও রসিদসহ)
+  // 3. Stripe session also receipt
   let session: Stripe.Checkout.Session
   try {
     session = await stripe.checkout.sessions.retrieve(session_id, {
@@ -46,13 +47,30 @@ export default async function PaymentSuccessPage({ searchParams }: SuccessPagePr
     return <Message text="Payment session not found." />
   }
 
-  // 4. Ownership check: অন্যের পেমেন্ট দেখা যাবে না
+  // 4. Ownership check:
   if (session.metadata?.customerId !== userSession.user.id) {
     return <Message text="You are not allowed to view this payment." />
   }
 
-  // 5. পেমেন্টের তথ্য
-  const isPaid = session.payment_status === "paid"
+  // 5. Check Stripe payment status
+const stripePaid = session.payment_status === "paid"
+
+let paymentVerified = false
+
+// 6. Verify payment with our Express backend
+if (stripePaid && session.metadata?.bookingId) {
+  try {
+    const verification = await verifyStripePayment(session_id)
+
+    paymentVerified = verification.success === true
+  } catch (error) {
+    console.error("Backend payment verification error:", error)
+  }
+}
+
+// Only show success after backend verification
+const isPaid = stripePaid && paymentVerified
+
   const amount = (session.amount_total ?? 0) / 100
   const currency = (session.currency ?? "usd").toUpperCase()
   const paidAt = new Date(session.created * 1000).toLocaleString("en-US", {
@@ -68,7 +86,7 @@ export default async function PaymentSuccessPage({ searchParams }: SuccessPagePr
   const card = paymentMethod?.card
 
   
-  // 6. বুকিংয়ের তথ্য (আমাদের backend থেকে)
+  // 6. booking info backend
   const bookingId = session.metadata?.bookingId
   const bookingResult = bookingId ? await getBookingDetail(bookingId) : null
   const booking = bookingResult?.success ? bookingResult.booking : null
