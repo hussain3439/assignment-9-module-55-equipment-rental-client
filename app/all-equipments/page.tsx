@@ -37,7 +37,7 @@ export default async function AllEquipmentsPage({
   const equipments = result.equipments // age result theke array paitam ekhon pagination object pabo; backend theke object pathano hocche,
   const pagination = result.pagination
 
-  console.log(equipments, "all equipments data is")
+  // console.log(equipments, "all equipments data is")
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -73,7 +73,7 @@ export default async function AllEquipmentsPage({
               {/* Results Header */}
               <div className="mb-5 flex items-center justify-between gap-3">
                 <p className="text-sm font-medium text-gray-300">
-                  Found {equipments.length} Equipment
+                  Found {pagination.total} Equipment
                 </p>
 
                 <EquipmentListSort />

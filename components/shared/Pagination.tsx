@@ -4,16 +4,17 @@ import Link from "next/link";
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
-  query: string;
+  query?: string;
+  basePath?: string;
 }
 
 export default function PaginationPage({
   currentPage,
   totalPages,
-  query,
+  query = "",
+  basePath = "/all-equipments",
 }: PaginationProps) {
 
-  // মাত্র একটি Page থাকলে Pagination দেখানোর প্রয়োজন নেই
   if (totalPages <= 1) {
     return null;
   }
@@ -24,7 +25,7 @@ export default function PaginationPage({
 
     params.set("page", String(page));
 
-    return `/all-equipments?${params.toString()}`;
+    return `${basePath}?${params.toString()}`;
   };
 
   return (

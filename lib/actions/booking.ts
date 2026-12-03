@@ -1,4 +1,4 @@
-import { BookingData } from "@/app/types/type"
+import { Booking, BookingData, OwnerRentalsResponse } from "@/app/types/type"
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL //http://localhost:5000
 
@@ -16,6 +16,13 @@ export const getCustomerRentals = async (customerId: string) => {
   const res = await fetch(`${BASE_URL}/bookings?customerId=${customerId}`, {
     cache: "no-store",
   })
+  return res.json()
+}
+export const getOwnerRentals = async (ownerId:string, page:number = 1):Promise<OwnerRentalsResponse> => {
+  const res = await fetch(`${BASE_URL}/bookings?ownerId=${ownerId}&page=${page}`, {
+    cache: "no-store",
+  })
+  
   return res.json()
 }
 // booking detail

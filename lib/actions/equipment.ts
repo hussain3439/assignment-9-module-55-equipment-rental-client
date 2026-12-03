@@ -25,7 +25,7 @@ export const  deleteEquipment = async(equipmentId: string) => {
 }
 
 // update equipment for owner
-export const updateEquipment = async(equipmentId: string, updatedData:Equipment) => {
+export const updateEquipment = async(equipmentId: string, updatedData:UpdateEquipmentData) => {
   const res = await fetch(`${BASE_URL}/equipments/${equipmentId}`,{
     method: 'PATCH',
     headers: {

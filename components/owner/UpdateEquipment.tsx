@@ -1,6 +1,6 @@
 "use client"
 
-import { Equipment } from "@/app/types/type"
+import { Equipment, UpdateEquipmentData } from "@/app/types/type"
 import {
   Dialog,
   DialogClose,
@@ -29,7 +29,7 @@ import { Pencil, Package, Save, X } from "lucide-react"
 import { updateEquipment } from "@/lib/actions/equipment"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
-
+import { useState } from "react"
 
 const categories = [
   "Construction Equipment",
@@ -47,37 +47,42 @@ type UpdateEquipmentProps = {
 }
 
 export default function UpdateEquipment({ equipment }: UpdateEquipmentProps) {
-const router = useRouter()
+  const [isLoading, setIsLoading] = useState(false)
+  const [open, setOpen] = useState(false) // for close dialogue and better user experience
+  const router = useRouter()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const equipmentFormData = new FormData(e.currentTarget)
-    const data = Object.fromEntries(equipmentFormData.entries())
+    setIsLoading(true) // loading statr now
+
+    const equipmentUpdatedData = new FormData(e.currentTarget)
+    const data = Object.fromEntries(equipmentUpdatedData.entries())
 
     // console.log(data, "the equipment form data is")
 
-    
     const updatedData = {
       ...data,
       price: Number(data.price),
       quantity: Number(data.quantity),
-      status: "pending",
-     
-    }
+    } as unknown as UpdateEquipmentData
+
     try {
       const result = await updateEquipment(equipment._id, updatedData)
 
       if (result) {
-        toast.success("Equipment added!")
+        toast.success("Equipment updated successfully!")
+        setOpen(false)
         router.refresh()
       }
     } catch (error) {
       console.error(error)
       toast.error("Something went wrong. Please try again.")
+    } finally {
+      setIsLoading(false) // responce ok or not oky loading close
     }
   }
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       {/* Edit Button */}
       <DialogTrigger
         render={
@@ -183,7 +188,7 @@ const router = useRouter()
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="price">Rental Price (৳)</Label>
+                <Label htmlFor="price">Rental Price ($)</Label>
                 <Input
                   id="price"
                   name="price"
@@ -313,6 +318,7 @@ const router = useRouter()
           </section>
 
           {/* Footer */}
+
           <DialogFooter className="gap-2 border-t pt-5 sm:justify-end">
             <DialogClose
               render={
@@ -323,9 +329,9 @@ const router = useRouter()
               }
             />
 
-            <Button type="submit">
+            <Button type="submit" disabled={isLoading}>
               <Save className="mr-2 h-4 w-4" />
-              Update Equipment
+              {isLoading ? "Updating..." : "Update Equipment"}
             </Button>
           </DialogFooter>
         </form>

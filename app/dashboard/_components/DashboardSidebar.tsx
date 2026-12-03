@@ -9,7 +9,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSkeleton,
 } from "@/components/ui/sidebar"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useSession } from "@/lib/auth-client"
@@ -82,7 +81,7 @@ const menuItemsByRole: Record<Role, MenuItem[]> = {
     {
       id: "owner-rentals",
       name: "My Equipment Rental",
-      url: "/dashboard/owner/rentals",
+      url: "/dashboard/owner/my-rentals",
       icon: ClipboardList,
     },
     { id: "owner-profile", name: "My Profile", url: "/profile", icon: User },
