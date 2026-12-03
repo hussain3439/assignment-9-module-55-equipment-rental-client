@@ -102,7 +102,7 @@ const menuItemsByRole: Record<Role, MenuItem[]> = {
     {
       id: "admin-equipment",
       name: "All Equipment",
-      url: "/dashboard/admin/equipment",
+      url: "/dashboard/admin/my-all-equipments",
       icon: Package,
     },
     {

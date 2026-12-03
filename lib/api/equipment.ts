@@ -17,3 +17,5 @@ export const getSingleEquipment = async(equipmentId:string) => {
   const res = await fetch(`${BASE_URL}/equipments/${equipmentId}`)
   return res.json()
 }
+
+
