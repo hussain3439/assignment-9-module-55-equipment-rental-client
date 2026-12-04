@@ -19,10 +19,10 @@ const EquipmentActions = ({ id, status }: { id: string; status: string }) => {
     const data = await updateEquipmentStatus(id, newStatus);
 
     if (data.success) {
-      toast.success(`Equipment ${newStatus} হয়েছে`);
-      router.refresh(); // টেবিল নতুন data দেখাবে
+      toast.success(`Equipment ${newStatus} updated successfyully`);
+      router.refresh(); 
     } else {
-      toast.error("Status update হয়নি");
+      toast.error("Status is not update ");
     }
   };
 

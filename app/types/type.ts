@@ -48,30 +48,34 @@ export type BookingData = {
 }
 
 export type Booking = {
-  _id: string;
-  equipmentId: string;
-  equipmentName: string;
-  ownerId: string;
+  _id: string
+  equipmentId: string
+  equipmentName: string
 
-  customerId: string;
-  customerName: string;
-  customerEmail: string;
+  customerId: string
+  customerName: string
+  customerEmail: string
 
-  startDate: string;
-  endDate: string;
-  rentalDays: number;
-  quantity: number;
+  startDate: string
+  endDate: string
+  rentalDays: number
+  quantity: number
 
-  totalAmount: number;
+  totalAmount: number
 
-  contactPhone: string;
-  deliveryAddress: string;
+  contactPhone: string
+  deliveryAddress: string
 
-  paymentStatus: "unpaid" | "paid" | "pending";
-  bookingStatus: "pending" | "confirmed" | "cancelled";
+  paymentStatus: "unpaid" | "paid" | "pending"
 
-  createdAt: string;
-};
+  createdAt: string
+
+  ownerId: string
+  ownerName?: string
+  ownerEmail?: string
+
+  bookingStatus: "pending" | "confirmed" | "completed" | "cancelled"
+}
 
 export type FavoriteData = {
   customerId: string
@@ -87,13 +91,17 @@ export type UpdateEquipmentData = Omit<
   "_id" | "ownerId" | "ownerName" | "ownerEmail" | "ownerImage"
 >
 
-
 export type OwnerRentalsResponse = {
-  success: boolean;
+  success: boolean
+  bookings: Booking[]
+  currentPage: number
+  totalPages: number
+  totalBookings: number
+  totalCustomers: number
+}
+export type RentalsResponse = {
   bookings: Booking[];
+  totalBookings: number;
   currentPage: number;
   totalPages: number;
-  totalBookings: number;
-  totalCustomers: number;
 };
-
