@@ -105,3 +105,13 @@ export type RentalsResponse = {
   currentPage: number;
   totalPages: number;
 };
+export type UserRole = "customer" | "owner" | "admin";
+
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  role?: string;
+  createdAt: Date;
+  image?: string | null;
+};

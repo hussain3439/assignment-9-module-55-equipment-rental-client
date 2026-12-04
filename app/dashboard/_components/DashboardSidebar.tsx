@@ -96,7 +96,7 @@ const menuItemsByRole: Record<Role, MenuItem[]> = {
     {
       id: "admin-users",
       name: "All Users",
-      url: "/dashboard/admin/users",
+      url: "/dashboard/admin/all-users",
       icon: Users,
     },
     {

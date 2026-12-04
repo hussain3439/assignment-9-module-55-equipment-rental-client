@@ -34,7 +34,7 @@ export default async function AllRentalsPage({
       <div>
         <h1 className="text-2xl font-bold">All Rentals</h1>
         <p className="text-sm text-muted-foreground">
-          Total {rentals.length} bookings
+          Total {data.totalBookings} bookings
         </p>
       </div>
 
