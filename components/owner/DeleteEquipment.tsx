@@ -25,13 +25,12 @@ export default function DeleteEquipment({ equipmentId }: EquipmentDeleteProps) {
   const handleDelete = async () => {
     const result = await deleteEquipment(equipmentId)
 
-    if (result.deletedCount > 0) {
+    if (result.success) {
       toast.success("Equipment deleted successfully!")
       router.refresh()
-    } else {
-      toast.error("Equipment not found!")
+    }else {
+      toast.error(result.message || "Equipment not found!")
     }
-    console.log(equipmentId)
   }
   return (
     <AlertDialog>

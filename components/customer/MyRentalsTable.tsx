@@ -52,7 +52,8 @@ function StatusBadge({ status }: { status: string }) {
 
 /* ---------- Component ---------- */
 
-export function MyRentalsTable({ rentals }: { rentals: Booking[] }) {
+export function MyRentalsTable({ rentals, totalBookings }: { rentals: Booking[], totalBookings:number }) {
+
   if (rentals.length === 0) {
     return (
       <Card>
@@ -71,7 +72,7 @@ export function MyRentalsTable({ rentals }: { rentals: Booking[] }) {
     <Card className="overflow-hidden">
       <CardHeader className="flex flex-row items-center justify-between border-b">
         <CardTitle className="text-lg">My Rentals</CardTitle>
-        <Badge variant="secondary">{rentals.length} total</Badge>
+        <Badge variant="secondary">{totalBookings} total</Badge>
       </CardHeader>
 
       {/* for scrolling */}

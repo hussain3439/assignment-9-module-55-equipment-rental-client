@@ -48,9 +48,7 @@ const MyRentalsPage = async ({
 
   const rentalsData = await getOwnerRentals(ownerId, currentPage)
 
-  const rentals = rentalsData.bookings
-
- 
+  const rentals = rentalsData?.bookings ?? [] //server jeno crush na kore tai nullish coaling operator use kora holo
 
   const formatDate = (date: string) => {
     return new Date(date).toLocaleDateString("en-GB", {
@@ -70,6 +68,7 @@ const MyRentalsPage = async ({
     confirmed: "bg-green-100 text-green-700 hover:bg-green-100",
     pending: "bg-yellow-100 text-yellow-700 hover:bg-yellow-100",
     cancelled: "bg-red-100 text-red-700 hover:bg-red-100",
+    completed: "bg-green-50 text-green-700",
   }
 
   return (
@@ -110,7 +109,10 @@ const MyRentalsPage = async ({
 
             <div>
               <p className="text-sm text-muted-foreground">Total Customers</p>
-              <h2 className="text-2xl font-bold">  {rentalsData.totalCustomers}</h2>
+              <h2 className="text-2xl font-bold">
+                {" "}
+                {rentalsData.totalCustomers}
+              </h2>
             </div>
           </CardContent>
         </Card>

@@ -1,38 +1,32 @@
-import { Booking, RentalsResponse } from "@/app/types/type"
+'use server'
+import { RentalsResponse } from "@/app/types/type"
+import {authFetch, protectMutation } from "./core/server"
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
 
 export const updateEquipmentStatus = async (id: string, status: string) => {
-  const res = await fetch(`${BASE_URL}/equipments/${id}/status`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ status }),
-  })
+  const api = `${BASE_URL}/equipments/${id}/status`;
+  const res = await protectMutation(api, "PATCH", {status})
   return res.json()
 }
 
 export const deleteEquipmentAdminAction = async (id: string) => {
-  const res = await fetch(`${BASE_URL}/equipments/${id}`, {
-    method: "DELETE",
-  })
+  const api = `${BASE_URL}/equipments/${id}`;
+  const res = await protectMutation(api, 'DELETE',)
   return res.json()
 }
 
 
-// show admin route all rentals:
+// show admin route all equipment rentals:
 export const getAllRentals = async (page = ""):Promise<RentalsResponse> => {
-  const res = await fetch(`${BASE_URL}/admin/rentals?page=${page}`, {
-    cache: "no-store",
-  })
+  const api = `${BASE_URL}/admin/rentals?page=${page}`
+  const res = await authFetch(api);
   return res.json()
 }
 
 // updated rental status
 export const updateRentalStatus = async (id: string, status: string) => {
-  const res = await fetch(`${BASE_URL}/admin/rentals/${id}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ status }),
-  })
+  const api = `${BASE_URL}/admin/rentals/${id}`
+  const res = await protectMutation(api, 'PATCH', {status})
   return res.json()
 }

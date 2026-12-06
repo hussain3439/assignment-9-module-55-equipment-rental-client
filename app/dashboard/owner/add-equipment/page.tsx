@@ -25,6 +25,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { postEquipment } from "@/lib/actions/equipment"
 import { useSession } from "@/lib/auth-client"
 import { useRouter } from "next/navigation"
+import { useState } from "react"
 import { toast } from "sonner"
 
 const categories = [
@@ -39,11 +40,13 @@ const categories = [
 const conditions = ["New", "Like New", "Good", "Fair"]
 
 const AddEquipmentForm = () => {
+  const [loading, setLoading] = useState(false)
   const { data: session } = useSession()
   const router = useRouter()
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+      if (loading) return
     const equipmentFormData = new FormData(e.currentTarget)
     const data = Object.fromEntries(equipmentFormData.entries())
     console.log(data, "the equipment form data is")
@@ -52,6 +55,7 @@ const AddEquipmentForm = () => {
       toast.error("Please login first!")
       return
     }
+    setLoading(true)
     const equipment = {
       ...data,
       price: Number(data.price),
@@ -72,6 +76,8 @@ const AddEquipmentForm = () => {
     } catch (error) {
       console.error(error)
       toast.error("Something went wrong. Please try again.")
+    }finally{
+      setLoading(false)
     }
   }
 
@@ -156,7 +162,7 @@ const AddEquipmentForm = () => {
           </CardHeader>
           <CardContent className="grid gap-5 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="price">Rental Price (৳)</Label>
+              <Label htmlFor="price">Rental Price ($)</Label>
               <Input
                 id="price"
                 name="price"
@@ -335,9 +341,10 @@ const AddEquipmentForm = () => {
           </Button>
           <Button
             type="submit"
+            disabled={loading}
             className="h-11 bg-green-600 hover:bg-green-700 sm:px-8"
           >
-            Add Equipment
+              {loading ? "Adding..." : "Add Equipment"}
           </Button>
         </div>
       </form>

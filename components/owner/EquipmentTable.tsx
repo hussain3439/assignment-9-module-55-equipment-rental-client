@@ -43,11 +43,7 @@ const statusStyles: Record<string, { badge: string; dot: string }> = {
 
 export function EquipmentTable({ equipments }: EquipmentTableProps) {
   // Empty handler functions — fill these in with your own logic later
-  const router = useRouter()
-  const handleUpdate = () => {
-    // TODO: implement update
-  }
-
+ 
  
 
   return (
