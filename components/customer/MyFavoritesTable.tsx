@@ -35,6 +35,8 @@ const MyFavoritesTable = ({ favorites }: { favorites: Favorite[] }) => {
     if (result.deletedCount) {
       toast.success("Remove from favorite!")
       router.refresh()
+    }else{
+      toast.error('Your favourite is not deleted!')
     }
   }
 
@@ -97,7 +99,7 @@ const MyFavoritesTable = ({ favorites }: { favorites: Favorite[] }) => {
           </TableHeader>
 
           <TableBody>
-            {favorites.map((item) => (
+            {favorites?.map((item) => (
               <TableRow
                 key={item._id}
                 className="group border-b border-gray-100 transition-colors last:border-0 hover:bg-gray-50/80"

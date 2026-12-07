@@ -1,6 +1,6 @@
 
 import EquipmentActions from "@/components/admin/EquipmentAction";
-import { getAllEquipments } from "@/lib/api/equipment";
+
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -11,6 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import PaginationPage from "@/components/shared/Pagination";
+import { getAdminEquipments } from "@/lib/actions/adminEquipment";
 
 // status অনুযায়ী badge-এর রঙ
 const statusColor: Record<string, string> = {
@@ -25,7 +26,7 @@ const MyAllEquipmentPage = async ({
   searchParams: Promise<{ page?: string }>;
 }) => {
   const { page } = await searchParams;
-  const data = await getAllEquipments(`page=${page || 1}&limit=6`);
+  const data = await getAdminEquipments(`page=${page || 1}&limit=6`);
   const { equipments, pagination } = data;
 
   return (

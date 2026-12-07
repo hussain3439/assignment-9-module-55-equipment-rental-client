@@ -91,20 +91,15 @@ export type UpdateEquipmentData = Omit<
   "_id" | "ownerId" | "ownerName" | "ownerEmail" | "ownerImage"
 >
 
-export type OwnerRentalsResponse = {
-  success: boolean
+export type RentalsResponse = {
+  success?: boolean
   bookings: Booking[]
   currentPage: number
   totalPages: number
   totalBookings: number
-  totalCustomers: number
+  totalCustomers?: number
 }
-export type RentalsResponse = {
-  bookings: Booking[];
-  totalBookings: number;
-  currentPage: number;
-  totalPages: number;
-};
+
 export type UserRole = "customer" | "owner" | "admin";
 
 export type User = {
@@ -115,3 +110,13 @@ export type User = {
   createdAt: Date;
   image?: string | null;
 };
+export interface EquipmentResponse {
+  success: boolean;
+  equipments: Equipment[];
+  pagination: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
+}

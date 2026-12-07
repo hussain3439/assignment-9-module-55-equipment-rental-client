@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 import { ChevronLeft, Mail, MapPin } from "lucide-react"
 import BookingCard from "../_components/BookingCard"
+import { notFound } from "next/navigation"
 
 function getRentalRates({ price, rentalType }: Equipment) {
   if (rentalType === "daily") {
@@ -46,10 +47,9 @@ const EquipmentDetailPage = async ({
   // 2. Get equipment data
   const equipment = (await getSingleEquipment(equipmentId)) as Equipment
 
-  // 3. Check equipment
-  if (!equipment) {
-    return <p className="p-10 text-center">Equipment not found!</p>
-  }
+  if (!equipment) notFound()
+
+ 
 
   const rates = getRentalRates(equipment)
 
