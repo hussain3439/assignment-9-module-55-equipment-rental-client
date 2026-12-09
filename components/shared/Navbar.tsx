@@ -32,7 +32,7 @@ import {
 } from "../ui/dropdown-menu"
 
 const navLinkBase =
-  "rounded-lg px-3 py-2 text-sm text-neutral-300 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:text-white"
+  "rounded-full px-4 py-2 text-sm font-medium text-gray-600 outline-none transition-all duration-200 hover:bg-primary/5 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40"
 
 function isActivePath(pathname: string, href: string) {
   return href === "/"
@@ -69,7 +69,7 @@ export function Navbar() {
   return (
     <header
       data-slot="navbar"
-      className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0e0e0e]"
+      className="sticky top-0 z-50 w-full border-b border-gray-200/70 bg-white/80 shadow-sm backdrop-blur-xl backdrop-saturate-150"
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="Equipment Rental home" className="shrink-0">
@@ -83,7 +83,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop */}
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-2">
           <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
             {navLinks.map((link) => {
               const active = isActivePath(pathname, link.href)
@@ -192,10 +192,10 @@ export function Navbar() {
             <SheetTrigger
               render={
                 <Button
-                  variant="ghost"
+                  variant="outline"
                   size="icon-lg"
                   aria-label="Open menu"
-                  className="-me-2 text-white hover:bg-white/10 hover:text-white md:hidden"
+                  className="group relative -me-2 h-11 w-11 rounded-xl border border-[#6653F3]/20 bg-white/80 text-[#6653F3] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F70063]/30 hover:bg-[#F70063]/10 hover:text-[#F70063] hover:shadow-md hover:shadow-[#F70063]/10 focus-visible:ring-2 focus-visible:ring-[#6653F3]/40 active:scale-95 md:hidden"
                 />
               }
             >

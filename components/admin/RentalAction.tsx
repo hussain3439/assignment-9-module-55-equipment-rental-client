@@ -1,38 +1,39 @@
-"use client";
+"use client"
 
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
-import { MoreHorizontal, Check, CheckCheck, X } from "lucide-react";
+import { useRouter } from "next/navigation"
+import { toast } from "sonner"
+import { MoreHorizontal, Check, CheckCheck, X } from "lucide-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { updateRentalStatus } from "@/lib/actions/adminEquipment";
-
+} from "@/components/ui/dropdown-menu"
+import { updateRentalStatus } from "@/lib/actions/adminEquipment"
 
 type Props = {
-  id: string;
-  bookingStatus: string;
-  paymentStatus: string;
-  endDate: string;
-};
+  id: string
+  bookingStatus: string
+  paymentStatus: string
+  endDate: string
+}
 
 const RentalAction = ({ id, bookingStatus, paymentStatus, endDate }: Props) => {
-  const router = useRouter();
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
+  const router = useRouter()
+  const today = new Date().toLocaleDateString("en-CA", {
+    timeZone: "Asia/Dhaka",
+  })
 
   const changeStatus = async (status: string) => {
-    const data = await updateRentalStatus(id, status);
+    const data = await updateRentalStatus(id, status)
 
     if (data.success) {
-      toast.success(`Booking ${status} status updated successfully!`);
-      router.refresh();
+      toast.success(`Booking ${status} status updated successfully!`)
+      router.refresh()
     } else {
-      toast.error("Status is not update ");
+      toast.error("Status is not update ")
     }
-  };
+  }
 
   return (
     <DropdownMenu>
@@ -49,10 +50,15 @@ const RentalAction = ({ id, bookingStatus, paymentStatus, endDate }: Props) => {
         </DropdownMenuItem>
 
         <DropdownMenuItem
-          disabled={bookingStatus !== "confirmed" || endDate >= today}
+          disabled={
+            bookingStatus !== "confirmed" ||
+            paymentStatus !== "paid" ||
+            endDate > today
+          }
           onClick={() => changeStatus("completed")}
         >
-          <CheckCheck className="mr-2 h-4 w-4 text-secondary" /> Complete
+          <CheckCheck className="mr-2 h-4 w-4 text-secondary" />
+          Complete
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -64,7 +70,7 @@ const RentalAction = ({ id, bookingStatus, paymentStatus, endDate }: Props) => {
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  );
-};
+  )
+}
 
-export default RentalAction;
+export default RentalAction

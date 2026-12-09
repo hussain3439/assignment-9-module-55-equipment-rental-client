@@ -147,3 +147,23 @@ export interface MonthlyBookingsResponse {
   success: boolean;
   monthlyBookings: MonthlyBooking[];
 }
+// ::::::::::::::::::owner analytics:::::::::::::::::::://
+export interface MonthlyEarning {
+  _id: {
+    year: number;
+    month: number;
+  };
+  totalEarnings: number;
+}
+
+export interface OwnerAnalytics {
+  totalListedEquipment: number;
+  completedRentals: number;
+  totalEarnings: number;
+  monthlyEarnings: MonthlyEarning[];
+}
+
+export interface OwnerAnalyticsResponse {
+  success: boolean;
+  analytics: OwnerAnalytics;
+}
