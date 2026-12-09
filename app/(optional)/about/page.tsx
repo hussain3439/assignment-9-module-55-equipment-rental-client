@@ -76,17 +76,17 @@ export default function AboutPage() {
   return (
     <main className="w-full overflow-x-hidden">
       {/* Hero */}
-      <section className="relative bg-gradient-to-b from-emerald-50 to-background">
+      <section className="relative bg-gradient-to-b from-soft-primary to-background">
         <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-20 lg:py-24">
           <Badge
             variant="outline"
-            className="mb-4 border-green-600/30 bg-green-50 px-3 py-1 text-green-700"
+            className="mb-4 border-primary/30 bg-soft-primary px-3 py-1 text-primary"
           >
             About Us
           </Badge>
           <h1 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             Making equipment rental{" "}
-            <span className="text-green-600">simple, safe and affordable</span>
+            <span className="text-primary">simple, safe and affordable</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Renthobe is an equipment rental marketplace that connects equipment
@@ -97,7 +97,7 @@ export default function AboutPage() {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button
             
-              className="h-11 rounded-full bg-green-600 px-8 hover:bg-green-700"
+              className="h-11 rounded-full px-8"
             >
               <Link href="/equipment">
                 Browse Equipment
@@ -113,11 +113,11 @@ export default function AboutPage() {
 
       {/* Stats */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Card className="-mt-6 border-green-600/20 shadow-lg shadow-green-600/5 sm:-mt-8">
+        <Card className="-mt-6 border-primary/40 shadow-lg shadow-primary/10 sm:-mt-8">
           <CardContent className="grid grid-cols-2 gap-6 p-6 sm:p-8 lg:grid-cols-4">
             {STATS.map((s) => (
               <div key={s.label} className="text-center">
-                <p className="text-2xl font-bold text-green-600 sm:text-3xl lg:text-4xl">
+                <p className="text-2xl font-bold text-primary sm:text-3xl lg:text-4xl">
                   {s.value}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
@@ -146,10 +146,10 @@ export default function AboutPage() {
           ].map(({ icon: Icon, title, text }) => (
             <Card
               key={title}
-              className="group transition-all duration-300 hover:-translate-y-1 hover:border-green-600/40 hover:shadow-xl hover:shadow-green-600/10"
+              className="group transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/20"
             >
               <CardContent className="flex gap-4 p-6 sm:p-8">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600 transition-colors group-hover:bg-green-600 group-hover:text-white">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-soft-primary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   <Icon className="h-6 w-6" />
                 </div>
                 <div>
@@ -169,7 +169,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
-              What we <span className="text-green-600">stand for</span>
+              What we <span className="text-primary">stand for</span>
             </h2>
             <p className="mt-4 text-sm text-muted-foreground sm:text-base">
               The principles behind every listing, booking and payment on our
@@ -181,10 +181,10 @@ export default function AboutPage() {
             {VALUES.map(({ icon: Icon, title, text }) => (
               <Card
                 key={title}
-                className="group transition-all duration-300 hover:-translate-y-1 hover:border-green-600/40 hover:shadow-xl hover:shadow-green-600/10"
+                className="group transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/20"
               >
                 <CardContent className="flex h-full flex-col gap-3 p-6">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-50 text-green-600 transition-colors group-hover:bg-green-600 group-hover:text-white">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-soft-primary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="text-lg font-semibold">{title}</h3>
@@ -202,7 +202,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
-            How <span className="text-green-600">Renthobe</span> works
+            How <span className="text-primary">Renthobe</span> works
           </h2>
           <p className="mt-4 text-sm text-muted-foreground sm:text-base">
             Renting equipment takes just three simple steps.
@@ -212,10 +212,10 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, text }, i) => (
             <div key={title} className="relative text-center">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-green-600 text-white shadow-lg shadow-green-600/20">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/20">
                 <Icon className="h-7 w-7" />
               </div>
-              <span className="mt-4 inline-block text-xs font-semibold uppercase tracking-wider text-green-600">
+              <span className="mt-4 inline-block text-xs font-semibold uppercase tracking-wider text-primary">
                 Step {i + 1}
               </span>
               <h3 className="mt-1 text-lg font-semibold">{title}</h3>
@@ -229,17 +229,17 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20 lg:px-8">
-        <div className="rounded-2xl bg-green-600 px-6 py-10 text-center text-white sm:px-12 sm:py-14">
+        <div className="rounded-2xl bg-primary px-6 py-10 text-center text-primary-foreground sm:px-12 sm:py-14">
           <h2 className="text-balance text-2xl font-bold sm:text-3xl">
             Ready to rent or list your equipment?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-green-50 sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm text-white/90 sm:text-base">
             Join Renthobe today and start renting or earning from your equipment.
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Button
               
-              className="h-11 rounded-full bg-white px-8 text-green-700 hover:bg-green-50"
+              className="h-11 rounded-full px-8 border-white/30 bg-white/10 text-white hover:bg-white/20"
             >
               <Link href="/register">Get Started</Link>
             </Button>

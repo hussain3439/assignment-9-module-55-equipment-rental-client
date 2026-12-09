@@ -9,11 +9,11 @@ const MyEquipmentPage = async () => {
     headers: await headers(),
   })
   const email = session?.user?.email
-  console.log(email)
+  // console.log(email)
   if (!email) redirect("/sign-in")
 
   const result = await getEquipments(email)
-  console.log(result)
+  // console.log(result)
 
   return (
     <div className="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">

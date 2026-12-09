@@ -92,22 +92,22 @@ export function FilterSidebar() {
     <div className="space-y-5 rounded-xl border bg-white p-5 shadow-sm">
       {/* Heading */}
       <div>
-        <h3 className="text-lg font-bold text-gray-900">Filters</h3>
-        <p className="text-sm text-gray-500">Find the right equipment</p>
+        <h3 className="text-lg font-bold text-foreground">Filters</h3>
+        <p className="text-sm text-muted-foreground">Find the right equipment</p>
       </div>
 
       <Separator />
 
       {/* Category */}
       <div className="space-y-3">
-        <Label className="font-semibold text-gray-800">
+        <Label className="font-semibold text-foreground">
           Equipment Category
         </Label>
 
         {CATEGORIES.map((category) => (
           <label
             key={category}
-            className="flex cursor-pointer items-center gap-2 text-sm text-gray-600"
+            className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground"
           >
             <input
               type="radio"
@@ -124,7 +124,7 @@ export function FilterSidebar() {
 
       {/* Rental Type */}
       <div className="space-y-2">
-        <Label className="font-semibold text-gray-800">Rental Type</Label>
+        <Label className="font-semibold text-foreground">Rental Type</Label>
 
         {RENTAL_TYPES.map((type) => (
           <label key={type} className="mb-2 flex items-center gap-2">
@@ -170,7 +170,7 @@ export function FilterSidebar() {
 
         <button
           onClick={handlePriceFilter}
-          className="w-full rounded bg-black p-2 text-white"
+          className="w-full rounded bg-primary p-2 text-primary-foreground hover:bg-primary/90 transition-colors"
         >
           Apply Price Filter
         </button>
@@ -180,7 +180,7 @@ export function FilterSidebar() {
 
       {/* Availability */}
       <div className="space-y-2">
-        <Label className="font-semibold text-gray-800">
+        <Label className="font-semibold text-foreground">
           Availability Status
         </Label>
 

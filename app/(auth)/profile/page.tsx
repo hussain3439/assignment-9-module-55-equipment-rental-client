@@ -3,41 +3,46 @@
 import * as React from "react"
 import { useSession } from "@/lib/auth-client"
 import { ProfileUpdateDialog } from "@/components/profile/ProfileUpdateDialog"
+
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
+import { Card, CardContent } from "@/components/ui/card"
+
 import {
   Mail,
   User,
   Shield,
   Clock,
   Loader2,
+  Package,
+  Heart,
+  ClipboardList,
+  Settings,
+  ChevronRight,
+  ArrowLeft,
+  Pencil,
 } from "lucide-react"
+
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 
-/**
- * Maps Better Auth internal role values to display-friendly labels.
- * Auth stores: "seeker" | "recruiter" | "admin"
- * Display:     "Customer" | "Owner" | "Admin"
- */
-type AuthRole = "seeker" | "recruiter" | "admin"
+// Equipment Rental Roles
+type AuthRole = "customer" | "owner" | "admin"
 
 type RoleInfo = {
   label: string
-  value: "customer" | "owner" | "admin"
-  variant: "default" | "secondary" | "outline" | "destructive" | "ghost" | "link"
+  value: AuthRole
+  variant: "default" | "secondary" | "outline"
 }
 
 const ROLE_MAP: Record<AuthRole, RoleInfo> = {
-  seeker: {
+  customer: {
     label: "Customer",
     value: "customer",
     variant: "default",
   },
-  recruiter: {
+  owner: {
     label: "Owner",
     value: "owner",
     variant: "secondary",
@@ -49,30 +54,30 @@ const ROLE_MAP: Record<AuthRole, RoleInfo> = {
   },
 }
 
+// Get role information
 function getRoleInfo(role: string | undefined): RoleInfo {
   if (role && role in ROLE_MAP) {
     return ROLE_MAP[role as AuthRole]
   }
-  return {
-    label: "Customer",
-    value: "customer",
-    variant: "default",
-  }
+
+  return ROLE_MAP.customer
 }
 
+// Format registration date
 function formatDate(dateValue: string | Date | undefined): string {
   if (!dateValue) return "Not available"
-  try {
-    const date =
-      typeof dateValue === "string" ? new Date(dateValue) : dateValue
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    })
-  } catch {
+
+  const date = new Date(dateValue)
+
+  if (Number.isNaN(date.getTime())) {
     return "Not available"
   }
+
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  })
 }
 
 export default function ProfilePage() {
@@ -80,207 +85,227 @@ export default function ProfilePage() {
 
   const { data: session, isPending } = useSession()
   const router = useRouter()
+
   const user = session?.user
 
-  // Redirect to sign-in if not authenticated
-  if (!isPending && !user) {
-    router.push("/sign-in")
-    return null
-  }
-
-  if (!user) {
-    return null
-  }
+  // Redirect unauthenticated users
+  React.useEffect(() => {
+    if (!isPending && !user) {
+      router.replace("/sign-in")
+    }
+  }, [isPending, user, router])
 
   // Loading state
   if (isPending) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <div className="flex flex-col items-center gap-3 animate-pulse">
-          <Loader2 className="h-8 w-8 text-primary" />
-          <p className="text-muted-foreground">Loading profile...</p>
+        <div className="flex flex-col items-center gap-3">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <p className="text-sm text-muted-foreground">Loading profile...</p>
         </div>
       </div>
     )
   }
 
-  const roleInfo = getRoleInfo(user?.role)
+  if (!user) return null
+
+  const roleInfo = getRoleInfo(user.role ?? undefined)
+
+  // Role-based dashboard links
+  const dashboardLinks = {
+  customer: [
+    { title: "Browse Equipment", href: "/all-equipments", icon: Package },
+    { title: "My Rentals", href: "/dashboard/customer/my-rentals", icon: ClipboardList },
+    { title: "Favorites", href: "/dashboard/customer/my-favorites", icon: Heart },
+  ],
+
+  owner: [
+    { title: "Add Equipment", href: "/dashboard/owner/add-equipment", icon: Package },
+    { title: "My Equipment", href: "/dashboard/owner/my-equipment", icon: Settings },
+    { title: "Rental Requests", href: "/dashboard/owner/my-rentals", icon: ClipboardList },
+  ],
+
+  admin: [
+    { title: "All Users", href: "/dashboard/admin/all-users", icon: User },
+    { title: "All Equipment", href: "/dashboard/admin/my-all-equipments", icon: Package },
+    { title: "All Rentals", href: "/dashboard/admin/my-all-rentals", icon: ClipboardList },
+  ],
+}
+
+  const quickActions = dashboardLinks[roleInfo.value]
+
+  // Small info boxes shown under the profile header
+  const infoItems = [
+    {
+      label: "Email",
+      value: user.email || "No email",
+      icon: Mail,
+    },
+    {
+      label: "Member since",
+      value: formatDate(user.createdAt),
+      icon: Clock,
+    },
+    {
+      label: "Role",
+      value: `${roleInfo.label} account`,
+      icon: Shield,
+    },
+  ]
 
   return (
-    <div className="flex min-h-screen flex-col">
-      {/* Profile header */}
+    <div className="flex min-h-screen flex-col bg-muted/30">
+      {/* Top bar */}
       <header className="border-b border-border bg-background">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <Link href="/" className="text-sm font-medium text-primary">
-            &larr; Back to Home
+        <div className="mx-auto flex max-w-5xl items-center px-4 py-4 sm:px-6 lg:px-8">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="size-4" />
+            Back to Home
           </Link>
         </div>
       </header>
 
       <main className="flex-1">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          {/* Page title */}
-          <div className="mb-8">
-            <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+        <div className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:space-y-8 sm:px-6 sm:py-10 lg:px-8">
+          {/* Page Title */}
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               My Profile
             </h1>
+
             <p className="mt-1 text-sm text-muted-foreground">
               Manage your account information
             </p>
           </div>
 
-          {/* Profile card */}
-          <Card className="mb-8">
-            <CardHeader className="flex flex-row items-center justify-between gap-4 sm:flex-col sm:items-start sm:gap-2">
-              <div className="flex flex-col gap-1">
-                <CardTitle className="text-lg">
-                  {user?.name || "Unnamed User"}
-                </CardTitle>
-                <Badge variant={roleInfo.variant} className="w-fit">
-                  {roleInfo.label}
-                </Badge>
-              </div>
-              <Button onClick={() => setDialogOpen(true)} size="sm">
-                Update Profile
-              </Button>
-            </CardHeader>
-            <Separator className="my-4" />
-            <CardContent className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="col-span-full sm:col-span-2">
-                <div className="flex items-center gap-4">
-                  <div className="relative">
-                    <Avatar className="h-24 w-24">
-                      {user?.image ? (
-                        <AvatarImage src={user.image} alt="Profile" />
-                      ) : (
-                        <AvatarFallback>
-                          {user?.name?.charAt(0).toUpperCase() || "U"}
-                        </AvatarFallback>
-                      )}
-                    </Avatar>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-sm font-medium text-foreground">
-                      {user?.email || "No email"}
-                    </p>
-                    <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                      <Mail className="size-3.5" />
-                      <span>{formatDate(user.createdAt)}</span>
+          {/* Profile Card */}
+          <Card className="overflow-hidden p-0">
+            {/* Banner */}
+            <div className="h-24 bg-gradient-to-r from-primary/20 via-primary/10 to-transparent sm:h-32" />
+
+            <CardContent className="px-4 pb-6 sm:px-8 sm:pb-8">
+              {/* Avatar + name + button */}
+              <div className="-mt-12 flex flex-col gap-4 sm:-mt-14 sm:flex-row sm:items-end sm:justify-between">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+                  <Avatar className="size-24 border-4 border-background shadow-md sm:size-28">
+                    <AvatarImage
+                      src={user.image || undefined}
+                      alt={user.name || "Profile"}
+                    />
+
+                    <AvatarFallback className="text-3xl font-semibold">
+                      {user.name?.charAt(0).toUpperCase() || "U"}
+                    </AvatarFallback>
+                  </Avatar>
+
+                  <div className="min-w-0 space-y-2 sm:pb-1">
+                    <h2 className="truncate text-xl font-semibold text-foreground sm:text-2xl">
+                      {user.name || "Unnamed User"}
+                    </h2>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant={roleInfo.variant}>{roleInfo.label}</Badge>
+
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/20 px-2.5 py-0.5 text-xs font-medium text-primary">
+                        <span className="size-1.5 rounded-full bg-primary" />
+                        Active
+                      </span>
                     </div>
                   </div>
                 </div>
+
+                <Button
+                  onClick={() => setDialogOpen(true)}
+                  className="w-full sm:w-auto"
+                >
+                  <Pencil className="mr-2 size-4" />
+                  Update Profile
+                </Button>
               </div>
 
-              <div className="border-t border-border pt-6 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
-                <h3 className="text-sm font-semibold text-foreground mb-1">
-                  Account
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  Member since {formatDate(user.createdAt)}
-                </p>
-              </div>
+              {/* Info boxes: 1 column on mobile, 3 columns from tablet up */}
+              <div className="mt-6 grid gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4">
+                {infoItems.map((item) => {
+                  const Icon = item.icon
 
-              <div className="border-t border-border pt-6 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
-                <h3 className="text-sm font-semibold text-foreground mb-1">
-                  Role
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  {roleInfo.label} account
-                </p>
-              </div>
+                  return (
+                    <div
+                      key={item.label}
+                      className="flex items-center gap-3 rounded-xl border border-border bg-muted/40 p-4"
+                    >
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <Icon className="size-5" />
+                      </div>
 
-              <div className="border-t border-border pt-6 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
-                <h3 className="text-sm font-semibold text-foreground mb-1">
-                  Status
-                </h3>
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-green-500" />
-                  <span className="text-sm text-green-600 font-medium">
-                    Active
-                  </span>
-                </div>
+                      <div className="min-w-0">
+                        <p className="text-xs text-muted-foreground">
+                          {item.label}
+                        </p>
+                        <p className="truncate text-sm font-medium text-foreground">
+                          {item.value}
+                        </p>
+                      </div>
+                    </div>
+                  )
+                })}
               </div>
             </CardContent>
           </Card>
 
-          {/* Role-specific info section */}
-          <section className="mb-8">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-foreground">
-                {roleInfo.label} Dashboard
-              </h2>
+          {/* Role Specific Dashboard */}
+          <section className="space-y-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-lg font-semibold text-foreground">
+                  {roleInfo.label} Dashboard
+                </h2>
+
+                <p className="text-sm text-muted-foreground">
+                  Quick access to your dashboard activities
+                </p>
+              </div>
+
               <Link
                 href={`/dashboard/${roleInfo.value}`}
-                className="text-sm font-medium text-primary hover:underline"
+                className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
               >
-                Go to Dashboard &rarr;
+                Go to Dashboard
               </Link>
             </div>
-            <Card>
-              <CardHeader>
-                <CardTitle>
-                  Quick actions for {roleInfo.label}s
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="grid gap-4 sm:grid-cols-3">
-                {roleInfo.value === "customer" && (
-                  <>
-                    <Button variant="outline" className="w-full justify-between">
-                      <span>Browse Equipment</span>
-                      <User className="ml-2 size-4" />
-                    </Button>
-                    <Button variant="outline" className="w-full justify-between">
-                      <span>My Rentals</span>
-                      <Shield className="ml-2 size-4" />
-                    </Button>
-                    <Button variant="outline" className="w-full justify-between">
-                      <span>Favorites</span>
-                      <Clock className="ml-2 size-4" />
-                    </Button>
-                  </>
-                )}
-                {roleInfo.value === "owner" && (
-                  <>
-                    <Button variant="outline" className="w-full justify-between">
-                      <span>Add Equipment</span>
-                      <User className="ml-2 size-4" />
-                    </Button>
-                    <Button variant="outline" className="w-full justify-between">
-                      <span>My Equipment</span>
-                      <Shield className="ml-2 size-4" />
-                    </Button>
-                    <Button variant="outline" className="w-full justify-between">
-                      <span>Rental Requests</span>
-                      <Clock className="ml-2 size-4" />
-                    </Button>
-                  </>
-                )}
-                {roleInfo.value === "admin" && (
-                  <>
-                    <Button variant="outline" className="w-full justify-between">
-                      <span>All Users</span>
-                      <User className="ml-2 size-4" />
-                    </Button>
-                    <Button variant="outline" className="w-full justify-between">
-                      <span>All Equipment</span>
-                      <Shield className="ml-2 size-4" />
-                    </Button>
-                    <Button variant="outline" className="w-full justify-between">
-                      <span>All Rentals</span>
-                      <Clock className="ml-2 size-4" />
-                    </Button>
-                  </>
-                )}
-              </CardContent>
-            </Card>
+
+            {/* Quick actions: 1 column mobile, 2 tablet, 3 desktop */}
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+              {quickActions.map((action) => {
+                const Icon = action.icon
+
+                return (
+                  <Link
+                    key={action.href}
+                    href={action.href}
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-background p-4 transition-colors hover:border-primary/40 hover:bg-accent"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <Icon className="size-5" />
+                      </div>
+
+                      <span className="text-sm font-medium text-foreground">
+                        {action.title}
+                      </span>
+                    </div>
+
+                    <ChevronRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                )
+              })}
+            </div>
           </section>
 
-          {dialogOpen && (
-            <ProfileUpdateDialog
-              open={dialogOpen}
-              onOpenChange={setDialogOpen}
-            />
-          )}
+          {/* Profile Update Dialog */}
+          <ProfileUpdateDialog open={dialogOpen} onOpenChange={setDialogOpen} />
         </div>
       </main>
     </div>

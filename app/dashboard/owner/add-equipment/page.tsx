@@ -22,8 +22,10 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
+import { uploadImageToImgbb } from "@/lib/actions/core/upload-image"
 import { postEquipment } from "@/lib/actions/equipment"
 import { useSession } from "@/lib/auth-client"
+import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -41,32 +43,64 @@ const conditions = ["New", "Like New", "Good", "Fair"]
 
 const AddEquipmentForm = () => {
   const [loading, setLoading] = useState(false)
+  const [selectedImage, setSelectedImage] = useState<File | null>(null)
+  const [previewImage, setPreviewImage] = useState<string | null>(null)
+
   const { data: session } = useSession()
   const router = useRouter()
 
+  function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select a valid image!")
+      return
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error("Image size must be less than 2MB!")
+      return
+    }
+
+    setSelectedImage(file)
+    setPreviewImage(URL.createObjectURL(file))
+  }
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-      if (loading) return
+
+    if (loading) return
     const equipmentFormData = new FormData(e.currentTarget)
     const data = Object.fromEntries(equipmentFormData.entries())
-    console.log(data, "the equipment form data is")
+    // console.log(data, "the equipment form data is")
 
     if (!session?.user) {
       toast.error("Please login first!")
       return
     }
-    setLoading(true)
-    const equipment = {
-      ...data,
-      price: Number(data.price),
-      quantity: Number(data.quantity),
-      status: "pending",
-      ownerId: session?.user?.id,
-      ownerName: session?.user?.name,
-      ownerEmail: session?.user?.email,
-      ownerImage: session?.user?.image,
+
+    if (!selectedImage) {
+      //for image
+      toast.error("Please select an equipment image!")
+      return
     }
+
+    setLoading(true)
+
     try {
+      const imageUrl = await uploadImageToImgbb(selectedImage)
+
+      const equipment = {
+        ...data,
+        image: imageUrl, //for image
+        price: Number(data.price),
+        quantity: Number(data.quantity),
+        status: "pending",
+        ownerId: session?.user?.id,
+        ownerName: session?.user?.name,
+        ownerEmail: session?.user?.email,
+        ownerImage: session?.user?.image,
+      }
+
       const result = await postEquipment(equipment as Equipment)
 
       if (result) {
@@ -76,7 +110,7 @@ const AddEquipmentForm = () => {
     } catch (error) {
       console.error(error)
       toast.error("Something went wrong. Please try again.")
-    }finally{
+    } finally {
       setLoading(false)
     }
   }
@@ -261,22 +295,40 @@ const AddEquipmentForm = () => {
           <CardHeader>
             <CardTitle>Image & Terms</CardTitle>
             <CardDescription>
-              Add a photo link and your rental rules.
+              Add a photo and your rental rules.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="image">Equipment Image URL</Label>
+              <Label htmlFor="image">Equipment Image</Label>
+
               <Input
                 id="image"
-                name="image"
-                type="url"
-                placeholder="https://i.ibb.co/example/camera.jpg"
-                className="h-11"
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+                className="h-11 cursor-pointer object-cover"
               />
               <p className="text-xs text-muted-foreground">
-                Paste a direct link to the image.
+                Upload an image (Maximum 2MB).
               </p>
+
+              <div className="flex h-40 w-full items-center justify-center overflow-hidden rounded-lg border bg-muted/40">
+                {previewImage ? (
+                  <Image
+                    src={previewImage}
+                    alt="Equipment Preview"
+                    width={300}
+                    height={160}
+                    unoptimized
+                    className="h-full w-full object-contain"
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    No image selected
+                  </p>
+                )}
+              </div>
             </div>
 
             <div className="space-y-2">
@@ -303,7 +355,7 @@ const AddEquipmentForm = () => {
             <div className="space-y-2">
               <Label>Status</Label>
               <div>
-                <Badge className="bg-yellow-100 text-yellow-800 hover:bg-yellow-100">
+                <Badge className="bg-accent/20 text-accent-foreground hover:bg-accent/30">
                   Pending
                 </Badge>
               </div>
@@ -342,9 +394,9 @@ const AddEquipmentForm = () => {
           <Button
             type="submit"
             disabled={loading}
-            className="h-11 bg-green-600 hover:bg-green-700 sm:px-8"
+            className="h-11 sm:px-8"
           >
-              {loading ? "Adding..." : "Add Equipment"}
+            {loading ? "Adding..." : "Add Equipment"}
           </Button>
         </div>
       </form>

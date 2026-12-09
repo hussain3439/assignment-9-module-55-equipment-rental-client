@@ -24,24 +24,24 @@ export function SearchBar() {
   }
   return (
     <form onSubmit={handleSubmit} className="w-full">
-      <div className="flex w-full items-center gap-3 rounded-lg border border-[#e2e2e9] bg-[#f0f0fa] p-2">
+      <div className="flex w-full items-center gap-3 rounded-lg border border-input bg-muted/50 p-2">
         {/* Search Input */}
         <div className="relative flex-1">
-          <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-gray-400" />
+          <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
 
           <Input
             type="text"
             name="searchField"
             placeholder="Search by equipment name or location..."
             aria-label="Search equipment by name or location"
-            className="h-10 border-0 bg-transparent pl-10 text-gray-700 shadow-none placeholder:text-gray-500 focus-visible:ring-0"
+            className="h-10 border-0 bg-transparent pl-10 text-foreground shadow-none placeholder:text-muted-foreground"
           />
         </div>
 
         {/* Search Button */}
         <Button
           type="submit"
-          className="h-10 shrink-0 bg-white px-5 text-sm text-black hover:bg-gray-200"
+          className="h-10 shrink-0 px-5"
         >
           Search
         </Button>

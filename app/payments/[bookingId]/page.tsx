@@ -15,7 +15,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   if (!result.success || !result.booking) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <p className="text-gray-500">Booking not found.</p>
+        <p className="text-muted-foreground">Booking not found.</p>
       </div>
     )
   }
@@ -24,14 +24,14 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
   const isPaid = booking.paymentStatus === "paid"
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-10">
+    <div className="min-h-screen bg-background px-4 py-10">
       <div className="mx-auto max-w-3xl">
         {/* Header */}
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-bold text-foreground">
             Review Your Booking
           </h1>
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-muted-foreground">
             Please check the details before making payment
           </p>
         </div>
@@ -43,31 +43,31 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
             <div className="rounded-2xl border bg-white p-6 shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500">Equipment</p>
-                  <h2 className="text-xl font-semibold text-gray-900">
+                  <p className="text-sm text-muted-foreground">Equipment</p>
+                  <h2 className="text-xl font-semibold text-foreground">
                     {booking.equipmentName}
                   </h2>
                 </div>
-                <span className="rounded-full bg-yellow-100 px-3 py-1 text-sm font-medium text-yellow-700 capitalize">
+                <span className="rounded-full bg-accent/20 px-3 py-1 text-sm font-medium text-accent-foreground capitalize">
                   {booking.bookingStatus}
                 </span>
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-4">
-                <div className="rounded-xl bg-gray-50 p-4">
-                  <p className="text-sm text-gray-500">Quantity</p>
+                <div className="rounded-xl bg-muted/50 p-4">
+                  <p className="text-sm text-muted-foreground">Quantity</p>
                   <p className="text-lg font-semibold">{booking.quantity}</p>
                 </div>
-                <div className="rounded-xl bg-gray-50 p-4">
-                  <p className="text-sm text-gray-500">Rental Days</p>
+                <div className="rounded-xl bg-muted/50 p-4">
+                  <p className="text-sm text-muted-foreground">Rental Days</p>
                   <p className="text-lg font-semibold">{booking.rentalDays}</p>
                 </div>
-                <div className="rounded-xl bg-gray-50 p-4">
-                  <p className="text-sm text-gray-500">Start Date</p>
+                <div className="rounded-xl bg-muted/50 p-4">
+                  <p className="text-sm text-muted-foreground">Start Date</p>
                   <p className="font-semibold">{booking.startDate}</p>
                 </div>
-                <div className="rounded-xl bg-gray-50 p-4">
-                  <p className="text-sm text-gray-500">End Date</p>
+                <div className="rounded-xl bg-muted/50 p-4">
+                  <p className="text-sm text-muted-foreground">End Date</p>
                   <p className="font-semibold">{booking.endDate}</p>
                 </div>
               </div>
@@ -75,25 +75,25 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
 
             {/* Customer */}
             <div className="rounded-2xl border bg-white p-6 shadow-sm">
-              <h3 className="mb-4 text-lg font-semibold text-gray-900">
+              <h3 className="mb-4 text-lg font-semibold text-foreground">
                 Customer Information
               </h3>
 
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-gray-500">Name</span>
+                  <span className="text-muted-foreground">Name</span>
                   <span className="font-medium">{booking.customerName}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-500">Email</span>
+                  <span className="text-muted-foreground">Email</span>
                   <span className="font-medium">{booking.customerEmail}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Phone</span>
+                <div className="flex justify-between gap-4">
+                  <span className="text-muted-foreground">Phone</span>
                   <span className="font-medium">{booking.contactPhone}</span>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <span className="text-gray-500">Address</span>
+                  <span className="text-muted-foreground">Address</span>
                   <span className="text-right font-medium">
                     {booking.deliveryAddress}
                   </span>
@@ -105,17 +105,17 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
           {/* Right side: payment summary */}
           <div className="md:col-span-1">
             <div className="rounded-2xl border bg-white p-6 shadow-sm md:sticky md:top-6">
-              <h3 className="mb-4 text-lg font-semibold text-gray-900">
+              <h3 className="mb-4 text-lg font-semibold text-foreground">
                 Payment Summary
               </h3>
 
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-gray-500">Price</span>
+                  <span className="text-muted-foreground">Price</span>
                   <span>${booking.price}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-500">Quantity</span>
+                  <span className="text-muted-foreground">Quantity</span>
                   <span>x {booking.quantity}</span>
                 </div>
               </div>
@@ -124,7 +124,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
 
               <div className="flex items-center justify-between">
                 <span className="font-semibold">Total</span>
-                <span className="text-2xl font-bold text-gray-900">
+                <span className="text-2xl font-bold text-foreground">
                   ${booking.totalAmount}
                 </span>
               </div>

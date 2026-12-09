@@ -49,7 +49,7 @@ export default async function AllEquipmentsPage({
           <div className="mb-6">
             <h1 className="text-3xl font-bold tracking-tight">All Equipment</h1>
 
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-muted-foreground">
               Browse and rent equipment for your next project or event.
             </p>
           </div>
@@ -72,7 +72,7 @@ export default async function AllEquipmentsPage({
             <div className="lg:col-span-9">
               {/* Results Header */}
               <div className="mb-5 flex items-center justify-between gap-3">
-                <p className="text-sm font-medium text-gray-300">
+                <p className="text-sm font-medium text-muted-foreground">
                   Found {pagination.total} Equipment
                 </p>
 

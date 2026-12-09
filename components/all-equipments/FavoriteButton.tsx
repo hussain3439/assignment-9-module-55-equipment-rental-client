@@ -41,7 +41,7 @@ const FavoriteButton = ({
 
         setIsFavorite(result.isFavorite)
       } catch (error) {
-        console.log("Check Favorite Error:", error)
+        // console.log("Check Favorite Error:", error)
       }
     }
 
@@ -81,7 +81,7 @@ const FavoriteButton = ({
         toast.success("Added to favorite successfully!")
       }
     } catch (error) {
-      console.log("Favorite Error:", error)
+      // console.log("Favorite Error:", error)
 
       toast.error(
         error instanceof Error ? error.message : "Something went wrong"
@@ -96,11 +96,11 @@ const FavoriteButton = ({
         type="button"
         aria-label="Add to favourites"
         title="Add to favourites"
-        className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-white/95 text-gray-600 shadow-sm backdrop-blur transition-colors hover:text-red-500"
+        className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-white/95 text-muted-foreground shadow-sm backdrop-blur transition-colors hover:text-primary"
       >
         <Heart
           className={`size-4 ${
-            isFavorite ? "fill-red-500 text-red-500" : "text-gray-600"
+            isFavorite ? "fill-primary text-primary" : "text-muted-foreground"
           }`}
         />
       </button>

@@ -33,7 +33,7 @@
 //       size="sm"
 //       onClick={handlePay}
 //       disabled={loading}
-//       className="bg-emerald-600 hover:bg-emerald-700"
+//       className="bg-primary hover:bg-primary/90"
 //     >
 //       {loading ? "Redirecting..." : "Pay Now"}
 //     </Button>

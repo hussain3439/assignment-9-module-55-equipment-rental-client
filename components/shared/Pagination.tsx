@@ -35,7 +35,7 @@ export default function PaginationPage({
       {currentPage > 1 ? (
         <Link
           href={getPageUrl(currentPage - 1)}
-          className="rounded-md border px-4 py-2 text-sm hover:bg-gray-100"
+          className="rounded-md border px-4 py-2 text-sm hover:bg-muted"
         >
           Previous
         </Link>
@@ -56,8 +56,8 @@ export default function PaginationPage({
             href={getPageUrl(page)}
             className={`rounded-md border px-4 py-2 text-sm ${
               currentPage === page
-                ? "border-emerald-600 bg-emerald-600 text-white"
-                : "border-gray-200 hover:bg-gray-100"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border hover:bg-muted"
             }`}
           >
             {page}
@@ -69,7 +69,7 @@ export default function PaginationPage({
       {currentPage < totalPages ? (
         <Link
           href={getPageUrl(currentPage + 1)}
-          className="rounded-md border px-4 py-2 text-sm hover:bg-gray-100"
+          className="rounded-md border px-4 py-2 text-sm hover:bg-muted"
         >
           Next
         </Link>

@@ -8,9 +8,9 @@ import { Skeleton } from "@/components/ui/skeleton"
 export function EquipmentSkeleton() {
   return (
     <Card
-      className="flex flex-col lg:flex-row gap-4 items-start p-4 border-[#e5e5e5]"
+      className="flex flex-col lg:flex-row gap-4 items-start p-4 border-border"
     >
-      <div className="w-24 h-20 bg-[#f1f5f9] rounded-lg" />
+      <div className="w-24 h-20 bg-muted rounded-lg" />
 
       <div className="flex-1 min-w-0 space-y-3">
         <div className="space-y-2">

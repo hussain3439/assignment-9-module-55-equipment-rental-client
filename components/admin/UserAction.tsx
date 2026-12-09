@@ -23,7 +23,7 @@ const UserAction = ({ userId, currentRole }: Props) => {
 
   const handleChangeRole = async (role: "customer" | "owner" | "admin") => {
     const result = await updateUserRole(userId, role)
-    console.log(result)
+    // console.log(result)
 
     if (result.modifiedCount > 0) {
       toast.success(`Role ${role} updated successfully`)

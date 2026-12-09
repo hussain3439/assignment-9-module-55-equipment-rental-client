@@ -88,7 +88,7 @@ const PopularClient = ({categories}:{categories:string[]}) => {
               >
                 <Card className="group overflow-hidden shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <CardContent className="flex flex-col items-center justify-center gap-4 p-8">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 transition-transform duration-300 group-hover:scale-110 dark:bg-emerald-950 dark:text-emerald-400">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-soft-primary text-primary transition-transform duration-300 group-hover:scale-110 dark:bg-primary/20 dark:text-primary">
                       {getCategoryIcon(category)}
                     </div>
 

@@ -90,7 +90,7 @@ export default function UpdateEquipment({ equipment }: UpdateEquipmentProps) {
             size="icon"
             variant="ghost"
             title="Edit Equipment"
-            className="text-blue-600 hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950"
+            className="text-secondary hover:bg-secondary/10 hover:text-secondary-foreground dark:hover:bg-secondary/20"
           >
             <Pencil className="h-4 w-4" />
             <span className="sr-only">Edit Equipment</span>

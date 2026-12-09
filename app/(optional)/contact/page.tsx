@@ -110,16 +110,16 @@ export default function ContactPage() {
   return (
     <main className="w-full overflow-x-hidden">
       {/* Hero */}
-      <section className="bg-gradient-to-b from-emerald-50 to-background">
+      <section className="bg-gradient-to-b from-soft-primary to-background">
         <div className="mx-auto max-w-3xl px-4 py-14 text-center sm:px-6 sm:py-20">
           <Badge
             variant="outline"
-            className="mb-4 border-green-600/30 bg-green-50 px-3 py-1 text-green-700"
+            className="mb-4 border-primary/30 bg-soft-primary px-3 py-1 text-primary"
           >
             Contact Us
           </Badge>
           <h1 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            We&apos;d love to <span className="text-green-600">hear from you</span>
+            We&apos;d love to <span className="text-primary">hear from you</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Have a question about renting or listing equipment? Send us a message
@@ -134,7 +134,7 @@ export default function ContactPage() {
           {CONTACTS.map(({ icon: Icon, title, lines, href }) => {
             const body = (
               <CardContent className="flex h-full flex-col items-center gap-3 p-6 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 text-green-600 transition-colors group-hover:bg-green-600 group-hover:text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-soft-primary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                   <Icon className="h-6 w-6" />
                 </div>
                 <h3 className="font-semibold">{title}</h3>
@@ -150,7 +150,7 @@ export default function ContactPage() {
             return (
               <Card
                 key={title}
-                className="group transition-all duration-300 hover:-translate-y-1 hover:border-green-600/40 hover:shadow-xl hover:shadow-green-600/10"
+                className="group transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/20"
               >
                 {href ? (
                   <a href={href} className="block h-full">
@@ -242,7 +242,7 @@ export default function ContactPage() {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="h-11 w-full rounded-full bg-green-600 px-8 hover:bg-green-700 sm:w-auto"
+                  className="h-11 w-full rounded-full px-8 sm:w-auto"
                 >
                   {loading ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />

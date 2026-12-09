@@ -66,12 +66,12 @@ const EquipmentDetailPage = async ({
   const tomorrow = now.toISOString().slice(0, 10)
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-background">
       <div className="mx-auto max-w-7xl px-4 py-6">
         {/* Back Button */}
         <Link
           href="/all-equipments"
-          className="flex items-center gap-1 text-emerald-700"
+          className="flex items-center gap-1 text-primary"
         >
           <ChevronLeft size={18} />
           Back to equipment
@@ -81,7 +81,7 @@ const EquipmentDetailPage = async ({
           {/* Left Side */}
           <div className="space-y-6 lg:col-span-8">
             {/* Equipment Image */}
-            <div className="relative aspect-video overflow-hidden rounded-2xl bg-slate-200">
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-muted">
               <Image
                 src={equipment.image}
                 alt={equipment.name}
@@ -102,8 +102,8 @@ const EquipmentDetailPage = async ({
                 <Badge
                   className={
                     isAvailable
-                      ? "bg-emerald-100 text-emerald-700"
-                      : "bg-red-100 text-red-700"
+                      ? "bg-primary/20 text-primary"
+                      : "bg-destructive/20 text-destructive"
                   }
                 >
                   {isAvailable ? "Available" : "Out of stock"}
@@ -116,7 +116,7 @@ const EquipmentDetailPage = async ({
                 {equipment.name}
               </h1>
 
-              <p className="flex items-center gap-2 text-slate-600">
+              <p className="flex items-center gap-2 text-muted-foreground">
                 <MapPin size={17} />
                 {equipment.location}
               </p>
@@ -129,7 +129,7 @@ const EquipmentDetailPage = async ({
               </CardHeader>
 
               <CardContent>
-                <p className="leading-relaxed text-slate-600">
+                <p className="leading-relaxed text-muted-foreground">
                   {equipment.description || "No description available."}
                 </p>
               </CardContent>
@@ -144,32 +144,32 @@ const EquipmentDetailPage = async ({
               <CardContent>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <p className="text-sm text-slate-500">Category</p>
+                    <p className="text-sm text-muted-foreground">Category</p>
                     <p className="font-medium">{equipment.category}</p>
                   </div>
 
                   <div>
-                    <p className="text-sm text-slate-500">Rental Type</p>
+                    <p className="text-sm text-muted-foreground">Rental Type</p>
                     <p className="font-medium">{equipment.rentalType}</p>
                   </div>
 
                   <div>
-                    <p className="text-sm text-slate-500">Condition</p>
+                    <p className="text-sm text-muted-foreground">Condition</p>
                     <p className="font-medium">{equipment.condition}</p>
                   </div>
 
                   <div>
-                    <p className="text-sm text-slate-500">Brand</p>
+                    <p className="text-sm text-muted-foreground">Brand</p>
                     <p className="font-medium">{equipment.brand}</p>
                   </div>
 
                   <div>
-                    <p className="text-sm text-slate-500">Model</p>
+                    <p className="text-sm text-muted-foreground">Model</p>
                     <p className="font-medium">{equipment.model}</p>
                   </div>
 
                   <div>
-                    <p className="text-sm text-slate-500">Available Quantity</p>
+                    <p className="text-sm text-muted-foreground">Available Quantity</p>
                     <p className="font-medium">{equipment.quantity}</p>
                   </div>
                 </div>
@@ -200,7 +200,7 @@ const EquipmentDetailPage = async ({
                       {equipment.ownerName || "Unknown owner"}
                     </p>
 
-                    <p className="flex items-center gap-2 text-sm text-slate-500">
+                    <p className="flex items-center gap-2 text-sm text-muted-foreground">
                       <Mail size={15} />
                       {equipment.ownerEmail || "No email available"}
                     </p>
@@ -216,7 +216,7 @@ const EquipmentDetailPage = async ({
               </CardHeader>
 
               <CardContent>
-                <p className="text-sm leading-relaxed text-slate-600">
+                <p className="text-sm leading-relaxed text-muted-foreground">
                   {equipment.terms || "No terms provided."}
                 </p>
               </CardContent>

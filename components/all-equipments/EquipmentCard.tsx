@@ -19,9 +19,9 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
   const isAvailable = quantity > 0
 
   return (
-    <Card className="group overflow-hidden rounded-xl border border-gray-200 bg-white p-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg">
+    <Card className="group overflow-hidden rounded-xl border border-border/60 bg-white p-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
       {/* Image Section */}
-      <div className="relative h-40 w-full overflow-hidden bg-gray-100">
+      <div className="relative h-40 w-full overflow-hidden bg-muted">
         <Image
           src={image}
           alt={name}
@@ -44,8 +44,8 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
         <Badge
           className={`absolute bottom-3 left-3 border-0 shadow-sm ${
             isAvailable
-              ? "bg-emerald-600 text-white hover:bg-emerald-600"
-              : "bg-red-500 text-white hover:bg-red-500"
+              ? "bg-primary text-primary-foreground hover:bg-primary/90"
+              : "bg-destructive/10 text-destructive hover:bg-destructive/20"
           }`}
         >
           {isAvailable ? "Available" : "Unavailable"}
@@ -56,29 +56,29 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
       <CardContent className="space-y-3 p-4">
         {/* Name + Category */}
         <div className="space-y-1">
-          <p className="text-xs font-medium tracking-wide text-emerald-600 uppercase">
+          <p className="text-xs font-medium tracking-wide text-primary uppercase">
             {category}
           </p>
 
-          <h3 className="line-clamp-1 text-base font-bold text-gray-900 transition-colors group-hover:text-emerald-700">
+          <h3 className="line-clamp-1 text-base font-bold text-foreground transition-colors group-hover:text-primary">
             {name}
           </h3>
         </div>
 
         {/* Location */}
-        <div className="flex items-center gap-1.5 text-sm text-gray-500">
-          <MapPin className="size-4 shrink-0 text-emerald-600" />
+        <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <MapPin className="size-4 shrink-0 text-primary" />
           <span className="truncate">{location}</span>
         </div>
 
         {/* Price + Rental Type */}
-        <div className="flex items-center justify-between border-t border-gray-100 pt-3">
+        <div className="flex items-center justify-between border-t border-border pt-3">
           <div>
-            <p className="text-xs text-gray-500">Rental Price</p>
+            <p className="text-xs text-muted-foreground">Rental Price</p>
 
-            <p className="text-lg font-bold text-gray-900">
+            <p className="text-lg font-bold text-foreground">
               ${price.toLocaleString("en-BD")}
-              <span className="ml-1 text-xs font-normal text-gray-500">
+              <span className="ml-1 text-xs font-normal text-muted-foreground">
                 / {rentalType}
               </span>
             </p>
@@ -86,7 +86,7 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
 
           <Badge
             variant="outline"
-            className="border-gray-200 bg-gray-50 text-xs font-medium text-gray-600 capitalize"
+            className="border-border bg-muted/50 text-xs font-medium text-muted-foreground capitalize"
           >
             {rentalType}
           </Badge>
@@ -95,7 +95,7 @@ export function EquipmentCard({ equipment }: EquipmentCardProps) {
         {/* View Details */}
         <Link
           href={_id ? `/all-equipments/${_id}` : "/all-equipments"}
-          className="flex w-full items-center justify-center rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+          className="flex w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
         >
           View Details
         </Link>

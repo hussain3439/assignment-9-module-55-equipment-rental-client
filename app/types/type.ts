@@ -120,3 +120,30 @@ export interface EquipmentResponse {
     totalPages: number;
   };
 }
+
+// :::::::::::admin analytics:::::::::::://
+export interface Analytics {
+  totalUsers: number;
+  totalEquipments: number;
+  totalBookings: number;
+  pendingApprovals: number;
+  completedRentals: number;
+  totalRevenue: number;
+}
+
+export interface AnalyticsResponse {
+  success: boolean;
+  analytics: Analytics;
+}
+
+// for bookings charts
+export interface MonthlyBooking {
+  year: number;
+  month: number;
+  totalBookings: number;
+}
+
+export interface MonthlyBookingsResponse {
+  success: boolean;
+  monthlyBookings: MonthlyBooking[];
+}

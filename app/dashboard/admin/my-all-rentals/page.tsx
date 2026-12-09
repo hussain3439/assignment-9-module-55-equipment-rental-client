@@ -11,13 +11,14 @@ import {
 } from "@/components/ui/table"
 import { getAllRentals } from "@/lib/actions/adminEquipment"
 
+// Booking/payment status colors keep their semantic meaning.
 const colors: Record<string, string> = {
-  pending: "bg-yellow-100 text-yellow-700",
-  confirmed: "bg-blue-100 text-blue-700",
+  pending: "bg-accent/20 text-accent-foreground",
+  confirmed: "bg-secondary/20 text-secondary-foreground",
   completed: "bg-green-100 text-green-700",
   cancelled: "bg-red-100 text-red-700",
   paid: "bg-green-100 text-green-700",
-  unpaid: "bg-orange-100 text-orange-700",
+  unpaid: "bg-red-100 text-red-700",
 }
 
 export default async function AllRentalsPage({

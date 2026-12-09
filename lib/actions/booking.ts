@@ -1,5 +1,5 @@
 'use server'
-import { Booking, BookingData, OwnerRentalsResponse } from "@/app/types/type"
+import { Booking, BookingData, RentalsResponse } from "@/app/types/type"
 import { authFetch, protectMutation } from "./core/server"
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL //http://localhost:5000
@@ -22,7 +22,7 @@ export const getCustomerRentals = async (customerId: string) => {
   }
 }
 // owner er rental e kon kon customer booking koreche setar list:(only-nijer create kora equipments)
-export const getOwnerRentals = async (ownerId: string,page: number = 1): Promise<OwnerRentalsResponse> => {
+export const getOwnerRentals = async (ownerId: string,page: number = 1): Promise<RentalsResponse> => {
   const api = `${BASE_URL}/bookings?ownerId=${ownerId}&page=${page}`
   const res = await authFetch(api)
   return res.json()

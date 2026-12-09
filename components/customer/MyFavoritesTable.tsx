@@ -42,14 +42,14 @@ const MyFavoritesTable = ({ favorites }: { favorites: Favorite[] }) => {
 
   if (favorites.length === 0) {
     return (
-      <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-20 text-center shadow-sm">
-        <div className="flex size-16 items-center justify-center rounded-full bg-red-50 ring-8 ring-red-50/50">
-          <Heart className="size-7 text-red-400" />
+      <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-white px-6 py-20 text-center shadow-sm">
+        <div className="flex size-16 items-center justify-center rounded-full bg-primary/20 ring-8 ring-primary/30">
+          <Heart className="size-7 text-primary" />
         </div>
-        <h3 className="mt-5 text-lg font-semibold text-gray-900">
+        <h3 className="mt-5 text-lg font-semibold text-foreground">
           No favorites yet
         </h3>
-        <p className="mt-1.5 max-w-sm text-sm text-gray-500">
+        <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">
           If you click a heart favorite then see this list.
         </p>
       </div>
@@ -57,18 +57,18 @@ const MyFavoritesTable = ({ favorites }: { favorites: Favorite[] }) => {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
       {/* Card header */}
-      <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
+      <div className="flex items-center justify-between border-b border-border px-6 py-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-red-50">
-            <Heart className="size-4 fill-red-500 text-red-500" />
+          <div className="flex size-8 items-center justify-center rounded-lg bg-primary/20">
+            <Heart className="size-4 fill-primary text-primary" />
           </div>
-          <h2 className="text-base font-semibold text-gray-900">
+          <h2 className="text-base font-semibold text-foreground">
             Saved Equipment
           </h2>
         </div>
-        <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
+        <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
           {favorites.length} {favorites.length === 1 ? "item" : "items"}
         </span>
       </div>
@@ -76,23 +76,23 @@ const MyFavoritesTable = ({ favorites }: { favorites: Favorite[] }) => {
       <div className="overflow-x-auto">
         <Table>
           <TableHeader>
-            <TableRow className="border-b border-gray-100 bg-gray-50/70 hover:bg-gray-50/70">
-              <TableHead className="h-11 pl-6 text-xs font-semibold tracking-wider text-gray-500 uppercase">
+            <TableRow className="border-b border-border bg-muted/50 hover:bg-muted/50">
+              <TableHead className="h-11 pl-6 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 Equipment
               </TableHead>
-              <TableHead className="h-11 text-xs font-semibold tracking-wider text-gray-500 uppercase">
+              <TableHead className="h-11 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 Category
               </TableHead>
-              <TableHead className="h-11 text-xs font-semibold tracking-wider text-gray-500 uppercase">
+              <TableHead className="h-11 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 Location
               </TableHead>
-              <TableHead className="h-11 text-xs font-semibold tracking-wider text-gray-500 uppercase">
+              <TableHead className="h-11 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 Price
               </TableHead>
-              <TableHead className="h-11 text-xs font-semibold tracking-wider text-gray-500 uppercase">
+              <TableHead className="h-11 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 Added On
               </TableHead>
-              <TableHead className="h-11 pr-6 text-right text-xs font-semibold tracking-wider text-gray-500 uppercase">
+              <TableHead className="h-11 pr-6 text-right text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                 Actions
               </TableHead>
             </TableRow>
@@ -102,7 +102,7 @@ const MyFavoritesTable = ({ favorites }: { favorites: Favorite[] }) => {
             {favorites?.map((item) => (
               <TableRow
                 key={item._id}
-                className="group border-b border-gray-100 transition-colors last:border-0 hover:bg-gray-50/80"
+                className="group border-b border-border transition-colors last:border-0 hover:bg-muted/50"
               >
                 {/* Image + Name */}
                 <TableCell className="py-4 pl-6">
@@ -114,7 +114,7 @@ const MyFavoritesTable = ({ favorites }: { favorites: Favorite[] }) => {
                       height={56}
                       className="size-14 rounded-xl object-cover ring-1 ring-gray-200 transition-transform group-hover:scale-105"
                     />
-                    <span className="max-w-[180px] truncate font-medium text-gray-900">
+                    <span className="max-w-[180px] truncate font-medium text-foreground">
                       {item.name}
                     </span>
                   </div>
@@ -122,30 +122,30 @@ const MyFavoritesTable = ({ favorites }: { favorites: Favorite[] }) => {
 
                 {/* Category */}
                 <TableCell>
-                  <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium whitespace-nowrap text-emerald-700 ring-1 ring-emerald-600/20 ring-inset">
+                  <span className="inline-flex items-center rounded-full bg-accent/20 px-3 py-1 text-xs font-medium whitespace-nowrap text-accent-foreground ring-1 ring-accent/30 ring-inset">
                     {item.category}
                   </span>
                 </TableCell>
 
                 {/* Location */}
                 <TableCell>
-                  <div className="flex max-w-[200px] items-center gap-1.5 text-sm text-gray-600">
-                    <MapPin className="size-4 shrink-0 text-gray-400" />
+                  <div className="flex max-w-[200px] items-center gap-1.5 text-sm text-muted-foreground">
+                    <MapPin className="size-4 shrink-0 text-muted-foreground" />
                     <span className="truncate">{item.location}</span>
                   </div>
                 </TableCell>
 
                 {/* Price */}
                 <TableCell>
-                  <span className="text-base font-semibold text-gray-900">
+                  <span className="text-base font-semibold text-foreground">
                     ${item.price}
                   </span>
                 </TableCell>
 
                 {/* Date */}
                 <TableCell>
-                  <div className="flex items-center gap-1.5 text-sm whitespace-nowrap text-gray-500">
-                    <Calendar className="size-4 text-gray-400" />
+                  <div className="flex items-center gap-1.5 text-sm whitespace-nowrap text-muted-foreground">
+                    <Calendar className="size-4 text-muted-foreground" />
                     {new Date(item.createdAt).toLocaleDateString("en-GB", {
                       day: "numeric",
                       month: "short",
@@ -161,7 +161,7 @@ const MyFavoritesTable = ({ favorites }: { favorites: Favorite[] }) => {
                       size="icon"
                       variant="outline"
                       title="View details"
-                      className="size-9 rounded-lg border-gray-200 text-gray-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+                      className="size-9 rounded-lg border-border text-muted-foreground hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
                     >
                       <Link href={`/all-equipments/${item.equipmentId}`}>
                         <Eye className="size-4" />
@@ -172,7 +172,7 @@ const MyFavoritesTable = ({ favorites }: { favorites: Favorite[] }) => {
                       size="icon"
                       variant="outline"
                       title="Remove favorite"
-                      className="size-9 rounded-lg border-gray-200 text-gray-600 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                      className="size-9 rounded-lg border-border text-muted-foreground hover:border-destructive/40 hover:bg-destructive/20 hover:text-destructive"
                       onClick={() => handleRemove(item._id)}
                     >
                       <Trash2 className="size-4" />

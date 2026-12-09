@@ -52,7 +52,7 @@ const RentalAction = ({ id, bookingStatus, paymentStatus, endDate }: Props) => {
           disabled={bookingStatus !== "confirmed" || endDate >= today}
           onClick={() => changeStatus("completed")}
         >
-          <CheckCheck className="mr-2 h-4 w-4 text-blue-600" /> Complete
+          <CheckCheck className="mr-2 h-4 w-4 text-secondary" /> Complete
         </DropdownMenuItem>
 
         <DropdownMenuItem

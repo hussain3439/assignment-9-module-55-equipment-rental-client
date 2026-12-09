@@ -29,14 +29,14 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="bg-white py-16">
+    <section className="bg-background py-16">
       <div className="mx-auto max-w-7xl px-4">
         {/* Heading */}
         <div className="text-center">
-          <p className="text-sm font-semibold tracking-wide text-green-600 uppercase">
+          <p className="text-sm font-semibold tracking-wide text-primary uppercase">
             How it works
           </p>
-          <h2 className="mt-2 text-3xl font-bold text-black sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
             Renting Made Simple
           </h2>
         </div>
@@ -44,23 +44,23 @@ export default function HowItWorks() {
         {/* Steps: 1 column on mobile, 2 on tablet, 4 on desktop */}
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           {steps.map((step, index) => (
-            <div key={step.number}>
+            <div key={step.number} className="text-center lg:text-left">
               {/* Number circle + dotted line */}
-              <div className="flex items-center">
-                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-green-600 text-xl font-bold text-white">
+              <div className="flex items-center justify-center lg:justify-start">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground text-xl font-bold">
                   {step.number}
                 </div>
 
                 {/* Dotted line: only on desktop, and not after the last step */}
                 {index !== steps.length - 1 && (
-                  <div className="mx-2 hidden flex-1 border-t-2 border-dotted border-green-600 lg:block" />
+                  <div className="mx-2 hidden flex-1 border-t-2 border-dotted border-primary lg:block" />
                 )}
               </div>
 
-              <h3 className="mt-5 text-xl font-semibold text-black">
+              <h3 className="mt-5 text-xl font-semibold text-foreground">
                 {step.title}
               </h3>
-              <p className="mt-2 pr-6 text-gray-700">{step.description}</p>
+              <p className="mt-2 pr-6 text-muted-foreground">{step.description}</p>
             </div>
           ))}
         </div>
@@ -69,7 +69,7 @@ export default function HowItWorks() {
         <div className="mt-12 text-center">
           <Link
             href="/contact"
-            className="inline-block rounded-md bg-green-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Request a Rental
           </Link>

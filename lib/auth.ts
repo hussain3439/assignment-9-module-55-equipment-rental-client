@@ -10,15 +10,15 @@ export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client,
   }),
-  user: {
-    additionalFields: {
-      role: {
-        type: ["customer", "owner", "admin"],
-        input: true,
-        defaultValue: "customer",
-      },
-    },
-  },
+  // user: {
+  //   additionalFields: {
+  //     role: {
+  //       type: ["customer", "owner", "admin"],
+  //       input: true,
+  //       defaultValue: "customer",
+  //     },
+  //   },
+  // },
   emailAndPassword: {
     enabled: true,
   },
@@ -28,6 +28,10 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_SECRET as string,
     },
   },plugins:[
-    admin()
+        admin({
+      defaultRole: "customer",
+      adminRoles: ["admin"],
+    }),
+
   ],
 })

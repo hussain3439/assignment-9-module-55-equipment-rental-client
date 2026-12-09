@@ -14,10 +14,11 @@ import { Button } from "@/components/ui/button"
 import { Search } from "lucide-react"
 import PaginationPage from "@/components/shared/Pagination"
 
+// Role badges use brand colors (not status semantics).
 const roleColor: Record<string, string> = {
-  admin: "bg-purple-100 text-purple-700",
-  owner: "bg-blue-100 text-blue-700",
-  customer: "bg-green-100 text-green-700",
+  admin: "bg-secondary text-secondary-foreground",
+  owner: "bg-primary text-primary-foreground",
+  customer: "bg-accent/20 text-accent-foreground",
 }
 const selectStyle =
   "h-10 cursor-pointer rounded-md border bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring"

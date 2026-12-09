@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { MenuIcon } from "lucide-react"
+import { LayoutDashboard, LogOut, MenuIcon, User } from "lucide-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
@@ -15,19 +15,24 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+
 import { cn } from "cn"
 import Image from "next/image"
 
 import { signOut, useSession } from "@/lib/auth-client"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "../ui/dropdown-menu"
 
 const navLinkBase =
-  "rounded-lg px-3 py-2 text-sm text-neutral-300 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/50"
+  "rounded-lg px-3 py-2 text-sm text-neutral-300 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:text-white"
 
 function isActivePath(pathname: string, href: string) {
   return href === "/"
@@ -41,14 +46,14 @@ export function Navbar() {
 
   const { data: session, isPending } = useSession()
   const user = session?.user
-  console.log(user?.name)
+  // console.log(user?.name)
 
   const navLinks = [
     { label: "All Equipment", href: "/all-equipments" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
     { label: "How it works", href: "/works" },
-    { label: "Dashboard", href: `/dashboard/${user?.role}` },
+    ...(user ? [{ label: "Dashboard", href: `/dashboard/${user.role}` }] : []),
   ]
 
   const handleSignOut = async () => {
@@ -64,17 +69,16 @@ export function Navbar() {
   return (
     <header
       data-slot="navbar"
-      className="sticky top-0 z-50 w-full  border-b border-white/10 bg-[#2e2121]"
+      className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0e0e0e]"
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="Equipment rental" className="shrink-0">
+        <Link href="/" aria-label="Equipment Rental home" className="shrink-0">
           <Image
             src="/logo.png"
-            width={10}
-            height={10}
-            alt="HireLoop"
-            className="h-7 w-auto"
-            priority
+            alt="Renthobe"
+            width={120}
+            height={32}
+            className="h-8 w-auto"
           />
         </Link>
 
@@ -90,7 +94,7 @@ export function Navbar() {
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     navLinkBase,
-                    active && "bg-white/10 text-white"
+                    active && "bg-primary text-primary-foreground"
                   )}
                 >
                   {link.label}
@@ -109,44 +113,74 @@ export function Navbar() {
               <Skeleton className="hidden h-9 w-20 rounded-md md:block" />
             </div>
           ) : user ? (
-            <div className="flex items-center gap-3">
-              <Tooltip>
-                <TooltipTrigger>
-                  <Avatar className="h-10 w-10 cursor-pointer border-2 border-emerald-500">
-                    <AvatarImage
-                      src={user?.image || ""}
-                      alt={user?.name || "User"}
-                    />
-
-                    <AvatarFallback className="bg-emerald-100 font-bold text-emerald-700">
-                      {user?.name?.charAt(0).toUpperCase() || "U"}
-                    </AvatarFallback>
-                  </Avatar>
-                </TooltipTrigger>
-
-                <TooltipContent side="bottom">
-                  <p>{user?.name || "Unknown User"}</p>
-                </TooltipContent>
-              </Tooltip>
-
-              <Button
-                onClick={handleSignOut}
-                className="bg-red-500 text-white hover:bg-red-600"
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <button
+                    type="button"
+                    aria-label="Open user menu"
+                    className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-secondary/80"
+                  />
+                }
               >
-                Sign Out
-              </Button>
-            </div>
+                <Avatar className="size-10 cursor-pointer ring-2 ring-secondary/70 ring-offset-2 ring-offset-[#0e0e0e] transition-shadow hover:ring-secondary">
+                  <AvatarImage
+                    src={user?.image || ""}
+                    alt={user?.name || "User"}
+                  />
+
+                  <AvatarFallback className="bg-secondary/20 font-semibold text-secondary-foreground">
+                    {user?.name?.charAt(0).toUpperCase() || "U"}
+                  </AvatarFallback>
+                </Avatar>
+              </DropdownMenuTrigger>
+
+              <DropdownMenuContent align="end" sideOffset={8} className="w-60">
+                {/* username or email */}
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="font-normal">
+                    <p className="truncate text-sm font-medium text-foreground">
+                      {user.name || "Unknown User"}
+                    </p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {user.email}
+                    </p>
+                  </DropdownMenuLabel>
+                </DropdownMenuGroup>
+
+                <DropdownMenuSeparator />
+
+                <DropdownMenuItem render={<Link href="/profile" />}>
+                  <User className="size-4" />
+                  My Profile
+                </DropdownMenuItem>
+
+                <DropdownMenuItem
+                  render={<Link href={`/dashboard/${user.role}`} />}
+                >
+                  <LayoutDashboard className="size-4" />
+                  Dashboard
+                </DropdownMenuItem>
+
+                <DropdownMenuSeparator />
+
+                <DropdownMenuItem variant="destructive" onClick={handleSignOut}>
+                  <LogOut className="size-4" />
+                  Sign Out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
             <div className="flex items-center gap-2">
               <Link
                 href="/sign-in"
-                className={cn(navLinkBase, "font-medium text-[#9d8bff]")}
+                className={cn(navLinkBase, "font-medium text-secondary")}
               >
                 Sign In
               </Link>
               <Link
                 href="/sign-up"
-                className="hidden items-center justify-center rounded-md bg-[#7a5af8] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#6d4ff0] md:inline-flex"
+                className="hidden items-center justify-center rounded-md bg-secondary px-5 py-2.5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/90 md:inline-flex"
               >
                 Sign Up
               </Link>
@@ -170,22 +204,25 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-72 gap-0 border-white/10 bg-[#191919] text-white [&_[data-slot=sheet-close]]:hover:bg-white/10 [&_[data-slot=sheet-close]]:hover:text-white"
+              className="w-72 gap-0 border-white/10 bg-[#0b0b0b] text-white [&_[data-slot=sheet-close]]:hover:bg-white/10 [&_[data-slot=sheet-close]]:hover:text-white"
             >
               <SheetHeader className="border-b border-white/10">
                 <SheetTitle className="sr-only">Main menu</SheetTitle>
-                <Link href="/" aria-label="HireLoop home" className="shrink-0">
+                <Link
+                  href="/"
+                  aria-label="Equipment Rental home"
+                  className="shrink-0"
+                >
                   <Image
                     src="/logo.png"
-                    alt="HireLoop"
-                    width={12}
-                    height={12}
-                    className="h-7 w-auto"
-                    priority
+                    alt="Renthobe"
+                    width={120}
+                    height={32}
+                    className="h-8 w-auto"
                   />
                 </Link>
               </SheetHeader>
-              {/* mobile menu */}
+              {/* mobile menu____________________________________________ */}
               <nav aria-label="Main" className="flex flex-col gap-1 p-3">
                 {navLinks.map((link) => (
                   <SheetClose
@@ -203,26 +240,64 @@ export function Navbar() {
                 ))}
               </nav>
               <SheetFooter className="gap-2 border-t border-white/10 p-3">
-                <SheetClose
-                  render={
-                    <Link
-                      href="/sign-in"
-                      className="rounded-lg px-3 py-2.5 text-center text-sm font-medium text-[#9d8bff] hover:bg-white/10 hover:text-[#9d8bff]"
-                    />
-                  }
-                >
-                  Sign In
-                </SheetClose>
-                <SheetClose
-                  render={
-                    <Button
-                      size="lg"
-                      className="w-full bg-[#7a5af8] font-medium text-white hover:bg-[#6d4ff0]"
-                    />
-                  }
-                >
-                  Sign Up
-                </SheetClose>
+                {isPending ? null : user ? (
+                  <>
+                    {/* Profile link */}
+                    <SheetClose
+                      nativeButton={false}
+                      render={
+                        <Link
+                          href="/profile"
+                          className="rounded-lg border border-white/10 px-3 py-2.5 text-center text-sm font-medium text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+                        />
+                      }
+                    >
+                      My Profile
+                    </SheetClose>
+
+                    {/* Sign Out button */}
+                    <SheetClose
+                      onClick={handleSignOut}
+                      render={
+                        <Button
+                          size="lg"
+                          variant="outline"
+                          className="w-full border-white/15 bg-transparent text-white hover:bg-destructive/20 hover:text-destructive"
+                        />
+                      }
+                    >
+                      <LogOut className="size-4" />
+                      Sign Out
+                    </SheetClose>
+                  </>
+                ) : (
+                  <>
+                    {/* user not login then show Sign In / Sign Up */}
+                    <SheetClose
+                      nativeButton={false}
+                      render={
+                        <Link
+                          href="/sign-in"
+                          className="rounded-lg border border-white/10 px-3 py-2.5 text-center text-sm font-medium text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+                        />
+                      }
+                    >
+                      Sign In
+                    </SheetClose>
+
+                    <SheetClose
+                      nativeButton={false}
+                      render={
+                        <Link
+                          href="/sign-up"
+                          className="flex h-11 w-full items-center justify-center rounded-lg bg-gradient-to-r from-secondary to-primary text-sm font-semibold text-white shadow-lg shadow-secondary/25 transition hover:brightness-110"
+                        />
+                      }
+                    >
+                      Sign Up
+                    </SheetClose>
+                  </>
+                )}
               </SheetFooter>
             </SheetContent>
           </Sheet>

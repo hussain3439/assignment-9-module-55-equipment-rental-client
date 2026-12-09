@@ -6,6 +6,7 @@ import { toast } from "sonner"
 
 import { updateUser, useSession } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -27,12 +28,14 @@ const FIELDS = [
     label: "Full Name",
     type: "text",
     placeholder: "Enter your full name",
+    hint: "",
   },
   {
     name: "image",
     label: "Profile Image URL",
     type: "url",
     placeholder: "https://example.com/profile-image.jpg",
+    hint: "Leave empty if you don't want a profile picture.",
   },
 ] as const
 
@@ -80,9 +83,10 @@ type ProfileUpdateDialogProps = {
 export function ProfileUpdateDialog({ open, onOpenChange }: ProfileUpdateDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Update Profile</DialogTitle>
+      {/* max-h + overflow-y-auto: small phone screen e modal scroll korbe */}
+      <DialogContent className="max-h-[90vh] gap-6 overflow-y-auto p-5 sm:max-w-md sm:p-6">
+        <DialogHeader className="text-left">
+          <DialogTitle className="text-xl">Update Profile</DialogTitle>
           <DialogDescription>
             Update your name and profile picture URL. Your role cannot be changed from here.
           </DialogDescription>
@@ -139,49 +143,63 @@ function ProfileForm({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      {FIELDS.map(({ name, label, type, placeholder }) => (
-        <div key={name} className="space-y-2">
-          <Label htmlFor={`profile-${name}`}>{label}</Label>
-          <Input
-            id={`profile-${name}`}
-            name={name}
-            type={type}
-            defaultValue={defaults[name]}
-            placeholder={placeholder}
-            disabled={isLoading}
-            aria-invalid={!!errors[name]}
-            aria-describedby={errors[name] ? `profile-${name}-error` : undefined}
-            className={cn("h-10", errors[name] && "border-destructive focus-visible:ring-destructive")}
-            onChange={(e) => {
-              clearError(name)
-              if (name === "image") setPreviewUrl(e.target.value.trim())
-            }}
-          />
-          {errors[name] && (
-            <p id={`profile-${name}-error`} className="text-xs text-destructive">
-              {errors[name]}
-            </p>
-          )}
-        </div>
-      ))}
-
-      {/* Live preview (only for a valid URL) */}
-      {previewUrl && isHttpUrl(previewUrl) && (
-        <div className="flex justify-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+      {/* Live preview: valid URL hole image dekhabe, na hole name er prothom okkhor */}
+      <div className="flex justify-center">
+        <Avatar className="size-24 border-4 border-background shadow-md ring-1 ring-border">
+          <AvatarImage
             key={previewUrl}
-            src={previewUrl}
+            src={previewUrl && isHttpUrl(previewUrl) ? previewUrl : undefined}
             alt="Profile preview"
-            className="h-24 w-24 rounded-full border border-border object-cover"
-            onError={(e) => (e.currentTarget.style.display = "none")}
           />
-        </div>
-      )}
+          <AvatarFallback className="text-3xl font-semibold">
+            {user?.name?.charAt(0).toUpperCase() || "U"}
+          </AvatarFallback>
+        </Avatar>
+      </div>
 
-      <DialogFooter>
-        <Button type="button" variant="outline" onClick={onDone} disabled={isLoading}>
+      <div className="space-y-5">
+        {FIELDS.map(({ name, label, type, placeholder, hint }) => (
+          <div key={name} className="space-y-2">
+            <Label htmlFor={`profile-${name}`} className="text-sm font-medium">
+              {label}
+            </Label>
+            <Input
+              id={`profile-${name}`}
+              name={name}
+              type={type}
+              defaultValue={defaults[name]}
+              placeholder={placeholder}
+              disabled={isLoading}
+              aria-invalid={!!errors[name]}
+              aria-describedby={errors[name] ? `profile-${name}-error` : undefined}
+              className={cn("h-11", errors[name] && "border-destructive focus-visible:ring-destructive")}
+              onChange={(e) => {
+                clearError(name)
+                if (name === "image") setPreviewUrl(e.target.value.trim())
+              }}
+            />
+
+            {errors[name] ? (
+              <p id={`profile-${name}-error`} className="text-xs text-destructive">
+                {errors[name]}
+              </p>
+            ) : (
+              hint && <p className="text-xs text-muted-foreground">{hint}</p>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Mobile e button gulo full width, tablet/desktop e dan dike */}
+      <DialogFooter className="gap-2 sm:gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onDone}
+          disabled={isLoading}
+          className="w-full sm:w-auto"
+        >
           Cancel
         </Button>
         <Button type="submit" disabled={isLoading} className="w-full sm:w-auto">

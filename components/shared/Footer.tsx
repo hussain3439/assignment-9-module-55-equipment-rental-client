@@ -1,12 +1,23 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { ComponentProps, ComponentType } from "react"
+import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react"
 
+/* ------------------------------ Site settings ------------------------------ */
+
+
+const SITE_NAME = "Renthobe"
+
+const CONTACT = {
+  email: "support@renthobe.com",
+  phone: "+880 1XXX-XXXXXX",
+  address: "Dhaka, Bangladesh",
+}
+
+/* ---------------------------------- Icons ---------------------------------- */
 
 type IconProps = ComponentProps<"svg">
 
-/* lucide-react no longer ships brand icons, so they are defined inline
-   using the same 24x24 stroke style as the rest of the icon set. */
 function FacebookIcon({ className, ...props }: IconProps) {
   return (
     <svg
@@ -65,31 +76,38 @@ function LinkedinIcon({ className, ...props }: IconProps) {
   )
 }
 
-const footerGroups = [
-  {
-    title: "Product",
-    links: [
-      { label: "Job discovery", href: "/jobs" },
-      { label: "Worker AI", href: "#" },
-      { label: "Companies", href: "/company" },
-      { label: "Salary data", href: "#" },
-    ],
-  },
-  {
-    title: "Navigations",
-    links: [
-      { label: "Help center", href: "#" },
-      { label: "Career library", href: "#" },
-      { label: "Contact", href: "#" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "Brand Guideline", href: "#" },
-      { label: "Newsroom", href: "#" },
-    ],
-  },
+function XIcon({ className, ...props }: IconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      {...props}
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  )
+}
+
+/* ---------------------------------- Data ----------------------------------- */
+
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "All Equipment", href: "/all-equipments" },
+  { label: "How it works", href: "/works" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
+]
+
+
+const categories = [
+  "Construction Equipment",
+  "Photography Equipment",
+  "Vehicles & Transportation",
+  "Agriculture Equipment",
+  "Electronics",
+  "Event Equipment",
 ]
 
 const socialLinks: {
@@ -98,81 +116,137 @@ const socialLinks: {
   icon: ComponentType<ComponentProps<"svg">>
 }[] = [
   { label: "Facebook", href: "https://facebook.com", icon: FacebookIcon },
+  { label: "X", href: "https://x.com", icon: XIcon },
   { label: "Instagram", href: "https://instagram.com", icon: InstagramIcon },
   { label: "LinkedIn", href: "https://linkedin.com", icon: LinkedinIcon },
 ]
 
+const linkClass =
+  "text-sm text-neutral-400 transition-colors hover:text-white"
+
+const headingClass =
+  "text-sm font-semibold tracking-wider text-white uppercase"
+
+/* -------------------------------- Component -------------------------------- */
+
 export function Footer() {
   return (
     <footer data-slot="footer" className="bg-[#0a0a0a] text-white">
-      <div className="mx-auto max-w-7xl px-4 pt-16 pb-8 sm:px-6 lg:px-8">
-        {/* Top: brand + link columns */}
-        <div className="flex flex-col justify-between gap-12 lg:flex-row">
-          <div className="max-w-xs">
-            <Link href="/" aria-label="HireLoop home" className="inline-block">
-              <Image src='/logo.png' alt="HireLoop" width={12} height={12} className="h-8 w-auto" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12">
+    
+
+        {/* Main columns */}
+        <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Brand */}
+          <div className="lg:col-span-5">
+            <Link
+              href="/"
+              aria-label={`${SITE_NAME} home`}
+              className="inline-block"
+            >
+              <Image
+                src="/logo.png"
+                alt={SITE_NAME}
+                width={120}
+                height={32}
+                className="h-8 w-auto"
+              />
             </Link>
-            <p className="mt-6 text-sm leading-relaxed text-neutral-400">
-              The AI-native career platform. Built for people who take their
-              work seriously.
+
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-neutral-400">
+              A trusted marketplace that connects equipment owners with
+              customers. Browse, book and rent equipment for the time you need
+              it, with secure online payments.
             </p>
+
+            <div className="mt-6 flex items-center gap-2.5">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={social.label}
+                  className="grid size-9 place-items-center rounded-lg border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"
+                >
+                  <social.icon className="size-4" />
+                </a>
+              ))}
+            </div>
           </div>
 
-          <nav
-            aria-label="Footer"
-            className="grid grid-cols-2 gap-10 sm:grid-cols-3 sm:gap-16 lg:gap-28"
-          >
-            {footerGroups.map((group) => (
-              <div key={group.title}>
-                <h3 className="text-sm font-medium text-[#9d8bff]">
-                  {group.title}
-                </h3>
-                <ul className="mt-5 space-y-3.5">
-                  {group.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-neutral-400 transition-colors hover:text-white"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          {/* Quick links */}
+          <nav aria-label="Quick links" className="lg:col-span-3">
+            <h3 className={headingClass}>Quick Links</h3>
+            <ul className="mt-5 space-y-3">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Categories */}
+          <nav aria-label="Categories" className="lg:col-span-4">
+            <h3 className={headingClass}>Categories</h3>
+            <ul className="mt-5 space-y-3">
+              {categories.map((category) => (
+                <li key={category}>
+                  <Link
+                    href={`/all-equipments?category=${encodeURIComponent(category)}`}
+                    className={linkClass}
+                  >
+                    {category}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-16 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2.5">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={social.label}
-                className="grid size-8 place-items-center rounded-md bg-white/[0.06] text-neutral-300 transition-colors hover:bg-[#7a5af8] hover:text-white"
-              >
-                <social.icon className="size-3.5" />
-              </a>
-            ))}
-          </div>
+        {/* Contact strip */}
+        <div className="grid gap-4 border-t border-white/10 py-8 sm:grid-cols-3">
+          <Link
+            href={`mailto:${CONTACT.email}`}
+            className="flex items-center gap-3 text-sm text-neutral-300 transition-colors hover:text-white"
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary/20 text-secondary">
+              <Mail className="size-5" />
+            </span>
+            <span className="min-w-0 break-all">{CONTACT.email}</span>
+          </Link>
 
-          <div className="flex flex-col gap-2 text-xs text-neutral-500 sm:flex-row sm:items-center sm:gap-6">
-            <p>Copyright 2024 - Programming Hero</p>
-            <p>
-              <Link href="#" className="transition-colors hover:text-white">
-                Terms &amp; Policy
-              </Link>
-              {" - "}
-              <Link href="#" className="transition-colors hover:text-white">
-                Privacy Guideline
-              </Link>
-            </p>
+          <Link
+            href={`tel:${CONTACT.phone.replace(/[^\d+]/g, "")}`}
+            className="flex items-center gap-3 text-sm text-neutral-300 transition-colors hover:text-white"
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary/20 text-secondary">
+              <Phone className="size-5" />
+            </span>
+            <span>{CONTACT.phone}</span>
+          </Link>
+
+          <div className="flex items-center gap-3 text-sm text-neutral-300">
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-secondary/20 text-secondary">
+              <MapPin className="size-5" />
+            </span>
+            <span>{CONTACT.address}</span>
           </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="flex  flex-col  gap-3 border-t border-white/10 py-6 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
+          </p>
+
+          <p className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="size-4 text-secondary" />
+            Secure payments powered by Stripe
+          </p>
         </div>
       </div>
     </footer>

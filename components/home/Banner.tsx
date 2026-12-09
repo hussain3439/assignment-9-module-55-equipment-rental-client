@@ -1,194 +1,186 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { motion } from "framer-motion"
-import { Search, Play } from "lucide-react"
+import { ArrowRight, CalendarDays, CreditCard, Play, Search, ShieldCheck } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import Image from "next/image"
 
-type RentalBannerProps = {
-  /** YouTube video ID (the part after `v=` in the URL) */
-  youtubeVideoId: string
+type BannerProps = {
+  youtubeVideoId?: string
   videoTitle?: string
-  phone?: string
-  whatsappNumber?: string
-  onSearch?: (query: string) => void
 }
 
-const RENTAL_TYPES = ["Daily", "Weekly", "Monthly Rentals"]
+const CATEGORIES = [
+  "Construction Equipment",
+  "Photography Equipment",
+  "Event Equipment",
+  "Electronics",
+]
 
-// Simple variants: container staggers its children, each item slides up + fades in
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15 },
-  },
-}
+const BENEFITS = [
+  { icon: ShieldCheck, label: "Approved listings" },
+  { icon: CalendarDays, label: "Daily, weekly, monthly" },
+  { icon: CreditCard, label: "Secure Stripe payment" },
+]
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 }
 
 export function Banner({
-  youtubeVideoId='peF3guVs01g',
-  videoTitle = "Equipment rental video",
-  onSearch,
-}: RentalBannerProps) {
+  youtubeVideoId = "b23PY0J_MjY",
+  videoTitle = "Why rent equipment",
+}: BannerProps) {
+  const router = useRouter()
   const [query, setQuery] = React.useState("")
   const [playing, setPlaying] = React.useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    onSearch?.(query.trim())
+    router.push(`/all-equipments?search=${encodeURIComponent(query.trim())}`)
   }
 
   return (
-    <section className="w-full overflow-x-hidden bg-emerald-50/60">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-4 py-8 sm:gap-8 sm:px-6 sm:py-10 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-14">
-        {/* Content */}
+    <section className="relative w-full overflow-hidden bg-background">
+      {/* background glow decorations using brand colors */}
+      <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-primary/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-32 -bottom-32 h-96 w-96 rounded-full bg-secondary/20 blur-[120px]" />
+
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+        {/* Left: content */}
         <motion.div
-          className="min-w-0 space-y-4 sm:space-y-5"
-          variants={containerVariants}
           initial="hidden"
           animate="show"
+          transition={{ staggerChildren: 0.12 }}
+          className="min-w-0 space-y-6"
         >
-          <motion.h1
-            className="text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl lg:text-4xl"
-            variants={itemVariants}
+          <motion.span
+            variants={fadeUp}
+            className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-medium text-primary"
           >
-            Rental Service in Bangladesh
+            <span className="h-2 w-2 rounded-full bg-primary" />
+            Equipment Rental Platform
+          </motion.span>
+
+          <motion.h1
+            variants={fadeUp}
+            className="text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl"
+          >
+            Rent the right gear,{" "}
+            <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+              right when you need it
+            </span>
           </motion.h1>
 
-          <motion.h2
-            className="text-base font-semibold sm:text-lg"
-            variants={itemVariants}
+          <motion.p
+            variants={fadeUp}
+            className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            Rent What You Need. When You Need It.
-          </motion.h2>
+            Browse equipment from owners, book for the days you need and pay
+            securely online. No need to buy what you will use only once.
+          </motion.p>
 
-          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Renthobe is a{" "}
-            <strong className="text-foreground">
-              rental service platform in Bangladesh
-            </strong>{" "}
-            offering equipment, products and professional rental solutions for
-            businesses, events, projects and individuals.
-          </p>
-
-          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Rent{" "}
-            <strong className="text-foreground">
-              generators, laptops, office equipment, event equipment, medical
-              equipment, construction machinery, cameras and videography
-              equipment
-            </strong>{" "}
-            through Renthobe.
-          </p>
-
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            {RENTAL_TYPES.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-green-600" />
-                {item}
-              </li>
-            ))}
-          </ul>
-
-          {/* Search: stacked on phones, inline from sm */}
-          <form
+          <motion.form
+            variants={fadeUp}
             onSubmit={handleSubmit}
-            className="flex flex-col gap-2 sm:flex-row"
+            className="flex max-w-xl flex-col gap-2 rounded-2xl bg-card p-2 shadow-2xl sm:flex-row ring-1 ring-inset ring-foreground/10"
           >
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Type to start searching..."
-              aria-label="Search rentals"
-              className="h-11 min-w-0 flex-1 border-green-600 bg-white focus-visible:ring-green-600 sm:h-12"
+              placeholder="Search by name or location"
+              aria-label="Search equipment"
+              className="h-12 flex-1 border-0 bg-transparent text-foreground shadow-none"
             />
-            <motion.div
-              variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="inline-block"
+            <Button
+              type="submit"
+              className="h-12 rounded-xl px-6"
             >
-              <Button
-                type="submit"
-                className="h-11 w-full bg-green-600 px-6 hover:bg-green-700 sm:h-12 sm:w-auto"
-              >
-                <Search className="mr-2 h-4 w-4" />
-                Search
-              </Button>
-            </motion.div>
-          </form>
+              <Search className="mr-2 h-4 w-4" />
+              Search
+            </Button>
+          </motion.form>
 
-          {/* CTAs: side by side on all sizes, full width on tiny screens */}
-          {/* <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
-            <Button className="h-11 rounded-full bg-green-600 px-6 hover:bg-green-700 sm:h-12 sm:px-8">
-              <a href={`tel:${phone}`}>
-                <Phone className="mr-2 h-4 w-4" />
-                Call Now
-              </a>
-            </Button>
-            <Button className="h-11 rounded-full bg-black px-6 text-white hover:bg-black/80 sm:h-12 sm:px-8">
+          <motion.div variants={fadeUp} className="flex flex-wrap gap-2">
+            {CATEGORIES.map((category) => (
               <Link
-                href={`https://wa.me/${whatsappNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                key={category}
+                href={`/all-equipments?category=${encodeURIComponent(category)}`}
+                className="rounded-full border border-primary/30 px-3 py-1.5 text-xs text-primary transition hover:bg-primary/10 hover:text-primary"
               >
-                <MessageCircle className="mr-2 h-4 w-4" />
-                Send Message
+                {category}
               </Link>
-            </Button>
-          </div> */}
+            ))}
+          </motion.div>
+
+          <motion.div variants={fadeUp}>
+            <Link
+              href="/all-equipments"
+              className="group inline-flex items-center gap-2 font-semibold text-primary hover:text-primary/90"
+            >
+              Explore all equipment
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
         </motion.div>
 
-        {/* Video: always 16:9, scales with container */}
+        {/* Right: video */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto w-full max-w-2xl min-w-0 overflow-hidden rounded-lg border-2 border-green-600 bg-black shadow-lg sm:border-[3px] lg:max-w-none"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="min-w-0 space-y-4"
         >
-          <div className="relative aspect-video w-full">
-            {playing ? (
-              <iframe
-                className="absolute inset-0 h-full w-full"
-                src={`https://www.youtube.com/embed/${youtubeVideoId}?autoplay=1&rel=0`}
-                title={videoTitle}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setPlaying(true)}
-                aria-label={`Play video: ${videoTitle}`}
-                className="group absolute inset-0 h-full w-full"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <Image
-                  src={`https://img.youtube.com/vi/${youtubeVideoId}/hqdefault.jpg`}
-                  alt={videoTitle}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
+          <div className="rounded-3xl border border-border/50 bg-card p-2 shadow-2xl">
+            <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
+              {playing ? (
+                <iframe
+                  className="absolute inset-0 h-full w-full"
+                  src={`https://www.youtube.com/embed/${youtubeVideoId}?autoplay=1&rel=0`}
+                  title={videoTitle}
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
                 />
-                <span className="absolute inset-0 flex items-center justify-center bg-black/20 transition group-hover:bg-black/30">
-                  <span className="flex h-11 w-16 items-center justify-center rounded-xl bg-red-600 shadow-lg transition group-hover:scale-105 sm:h-14 sm:w-20">
-                    <Play className="h-5 w-5 fill-white text-white sm:h-6 sm:w-6" />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPlaying(true)}
+                  aria-label={`Play video: ${videoTitle}`}
+                  className="group absolute inset-0 cursor-pointer"
+                >
+                  <Image
+                    src={`https://img.youtube.com/vi/${youtubeVideoId}/hqdefault.jpg`}
+                    alt={videoTitle}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center bg-black/30">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-xl transition group-hover:scale-110">
+                      <Play className="ml-1 h-6 w-6 fill-primary text-primary" />
+                    </span>
                   </span>
-                </span>
-              </button>
-            )}
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            {BENEFITS.map(({ icon: Icon, label }) => (
+              <div
+                key={label}
+                className="flex items-center gap-2 rounded-xl border border-border/50 bg-muted/50 p-3 text-xs text-primary"
+              >
+                <Icon className="h-5 w-5 shrink-0 text-primary" />
+                {label}
+              </div>
+            ))}
           </div>
         </motion.div>
       </div>
@@ -197,18 +189,3 @@ export function Banner({
 }
 
 export default Banner
-
-/*
-Usage:
-
-<RentalBanner
-  youtubeVideoId="YOUR_VIDEO_ID"
-  videoTitle="Renthobe - The Fastest Rental Service in Bangladesh"
-  phone="+8801XXXXXXXXX"
-  whatsappNumber="8801XXXXXXXXX"
-  onSearch={(q) => router.push(`/search?q=${encodeURIComponent(q)}`)}
-/>
-
-Required: npx shadcn@latest add button input
-Requires Tailwind v3.3+ (text-balance, min-[420px]:) 
-*/

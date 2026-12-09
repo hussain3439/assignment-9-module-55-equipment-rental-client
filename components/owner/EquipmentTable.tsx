@@ -22,21 +22,23 @@ type EquipmentTableProps = {
   equipments: Equipment[]
 }
 
-// Badge colors + dot color for each status
+// Badge colors + dot color for each status.
+// Approved/rejected keep semantic success/destructive colors; pending uses
+// the brand accent as an attention indicator.
 const statusStyles: Record<string, { badge: string; dot: string }> = {
   pending: {
     badge:
-      "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-900",
-    dot: "bg-amber-500",
+      "bg-accent/20 text-accent-foreground border-accent/30 dark:bg-accent/30 dark:text-accent-foreground dark:border-accent",
+    dot: "bg-accent",
   },
   approved: {
     badge:
-      "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-900",
-    dot: "bg-emerald-500",
+      "bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-800",
+    dot: "bg-green-600",
   },
   rejected: {
     badge:
-      "bg-red-50 text-red-700 border-red-200 dark:bg-red-950 dark:text-red-300 dark:border-red-900",
+      "bg-red-100 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800",
     dot: "bg-red-500",
   },
 }
@@ -139,7 +141,7 @@ export function EquipmentTable({ equipments }: EquipmentTableProps) {
                       ) : (
                         <Badge
                           variant="outline"
-                          className="border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300"
+                          className="border-destructive/40 bg-destructive/20 text-destructive dark:border-destructive dark:bg-destructive/30 dark:text-destructive"
                         >
                           Out of stock
                         </Badge>

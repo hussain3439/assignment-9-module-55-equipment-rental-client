@@ -4,6 +4,7 @@ import { FeaturedEquipment } from "@/components/home/FeaturedEquipment"
 import HowItWorks from "@/components/home/HowItWorks"
 import PopularCategories from "@/components/home/PopularCategories"
 import WhyChooseUs from "@/components/home/WhyChooseUs"
+import { Footer } from "@/components/shared/Footer"
 import { Navbar } from "@/components/shared/Navbar"
 
 export default function Page() {
@@ -11,17 +12,13 @@ export default function Page() {
     <div>
       <Navbar />
 
-      <Banner
-        youtubeVideoId="peF3guVs01g"
-        videoTitle="Renthobe - The Fastest Rental Service in Bangladesh"
-        phone="+8801XXXXXXXXX"
-        whatsappNumber="8801XXXXXXXXX"
-      />
+      <Banner />
+      <PopularCategories />
+      <FeaturedEquipment />
+      <CustomerReviews />
       <HowItWorks />
-      <FeaturedEquipment/>
-      <CustomerReviews/>
-      <PopularCategories/>
       <WhyChooseUs />
+      <Footer />
     </div>
   )
 }

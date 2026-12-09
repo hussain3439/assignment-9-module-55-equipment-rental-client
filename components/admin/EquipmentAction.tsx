@@ -56,7 +56,7 @@ const EquipmentActions = ({ id, status }: { id: string; status: string }) => {
           disabled={status === "rejected"}
           onClick={() => changeStatus("rejected")}
         >
-          <X className="mr-2 h-4 w-4 text-orange-600" /> Reject
+          <X className="mr-2 h-4 w-4 text-destructive" /> Reject
         </DropdownMenuItem>
 
         <DropdownMenuItem
@@ -67,7 +67,7 @@ const EquipmentActions = ({ id, status }: { id: string; status: string }) => {
 
         <DropdownMenuSeparator />
 
-        <DropdownMenuItem onClick={handleDelete} className="text-red-600">
+        <DropdownMenuItem onClick={handleDelete} className="text-destructive">
           <Trash2 className="mr-2 h-4 w-4" /> Delete
         </DropdownMenuItem>
       </DropdownMenuContent>

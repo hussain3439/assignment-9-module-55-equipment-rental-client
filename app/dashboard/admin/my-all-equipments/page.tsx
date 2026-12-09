@@ -13,9 +13,10 @@ import {
 import PaginationPage from "@/components/shared/Pagination";
 import { getAdminEquipments } from "@/lib/actions/adminEquipment";
 
-// status অনুযায়ী badge-এর রঙ
+// Status badges: approved/rejected keep semantic success/destructive colors;
+// pending uses the brand accent as an attention indicator.
 const statusColor: Record<string, string> = {
-  pending: "bg-yellow-100 text-yellow-700",
+  pending: "bg-accent/20 text-accent-foreground",
   approved: "bg-green-100 text-green-700",
   rejected: "bg-red-100 text-red-700",
 };

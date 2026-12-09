@@ -58,17 +58,20 @@ const MyRentalsPage = async ({
     })
   }
 
+  // Semantic status colors are preserved so users are not confused:
+  // paid/completed = success (green), unpaid/cancelled = destructive (red),
+  // pending/confirmed = attention / brand (accent / secondary).
   const paymentStyles = {
     paid: "bg-green-100 text-green-700 hover:bg-green-100",
     unpaid: "bg-red-100 text-red-700 hover:bg-red-100",
-    pending: "bg-yellow-100 text-yellow-700 hover:bg-yellow-100",
+    pending: "bg-accent/20 text-accent-foreground hover:bg-accent/30",
   }
 
   const bookingStyles = {
-    confirmed: "bg-green-100 text-green-700 hover:bg-green-100",
-    pending: "bg-yellow-100 text-yellow-700 hover:bg-yellow-100",
+    confirmed: "bg-secondary/20 text-secondary-foreground hover:bg-secondary/30",
+    pending: "bg-accent/20 text-accent-foreground hover:bg-accent/30",
     cancelled: "bg-red-100 text-red-700 hover:bg-red-100",
-    completed: "bg-green-50 text-green-700",
+    completed: "bg-green-100 text-green-700 hover:bg-green-100",
   }
 
   return (
@@ -88,7 +91,7 @@ const MyRentalsPage = async ({
       <div className="grid gap-4 sm:grid-cols-2">
         <Card>
           <CardContent className="flex items-center gap-4 p-5">
-            <div className="rounded-lg bg-blue-100 p-3 text-blue-600">
+            <div className="rounded-lg bg-secondary/20 p-3 text-secondary">
               <Package className="h-6 w-6" />
             </div>
 
@@ -103,7 +106,7 @@ const MyRentalsPage = async ({
 
         <Card>
           <CardContent className="flex items-center gap-4 p-5">
-            <div className="rounded-lg bg-purple-100 p-3 text-purple-600">
+            <div className="rounded-lg bg-primary/20 p-3 text-primary">
               <Users className="h-6 w-6" />
             </div>
 

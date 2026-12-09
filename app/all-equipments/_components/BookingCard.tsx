@@ -201,12 +201,12 @@ const BookingCard = ({
   return (
     <div className="overflow-hidden rounded-2xl border bg-white shadow-lg">
       {/* Price Header */}
-      <div className="bg-slate-900 p-6 text-white">
-        <p className="text-sm text-slate-300">Rental price</p>
+      <div className="bg-secondary p-6 text-secondary-foreground">
+        <p className="text-sm text-secondary-foreground/90">Rental price</p>
 
         <p className="mt-1 text-4xl font-bold">
           ${formatPrice(price)}
-          <span className="ml-2 text-sm font-normal text-slate-300">
+          <span className="ml-2 text-sm font-normal text-secondary-foreground/90">
             / {rentalType}
           </span>
         </p>
@@ -215,9 +215,11 @@ const BookingCard = ({
           {rates.map((rate) => (
             <div
               key={rate.label}
-              className="rounded-lg bg-white/10 px-2 py-2 text-center"
+              className="rounded-lg bg-white/20 px-2 py-2 text-center"
             >
-              <p className="text-xs text-slate-300">{rate.label}</p>
+              <p className="text-xs text-secondary-foreground/80">
+                {rate.label}
+              </p>
 
               <p className="text-sm font-semibold">
                 ${formatPrice(rate.value)}
@@ -266,7 +268,7 @@ const BookingCard = ({
                 required
               />
 
-              {dateError && <p className="text-sm text-red-500">{dateError}</p>}
+              {dateError && <p className="text-sm text-destructive">{dateError}</p>}
             </div>
 
             {/* Quantity */}
@@ -289,7 +291,7 @@ const BookingCard = ({
               </p>
 
               {quantityError && (
-                <p className="text-sm text-red-500">{quantityError}</p>
+                <p className="text-sm text-destructive">{quantityError}</p>
               )}
             </div>
 
@@ -342,8 +344,8 @@ const BookingCard = ({
             </div>
           </>
         ) : (
-          <div className="rounded-xl bg-red-50 px-4 py-8 text-center">
-            <p className="font-semibold text-red-700">Out of stock</p>
+          <div className="rounded-xl bg-destructive/20 px-4 py-8 text-center">
+            <p className="font-semibold text-destructive">Out of stock</p>
           </div>
         )}
 
@@ -352,17 +354,17 @@ const BookingCard = ({
         <Separator />
 
         {/* Total Due */}
-        <div className="rounded-xl bg-emerald-50 p-4">
+        <div className="rounded-xl bg-primary/20 p-4">
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-emerald-900">Total Due</span>
+            <span className="font-semibold text-primary">Total Due</span>
 
-            <span className="text-2xl font-bold text-emerald-700">
+            <span className="text-2xl font-bold text-primary">
               ${formatPrice(totalDue)}
             </span>
           </div>
 
           {!dateError && !quantityError && (
-            <p className="mt-2 text-xs text-emerald-800">
+            <p className="mt-2 text-xs text-primary/80">
               {rentalDays} {rentalDays === 1 ? "day" : "days"} × $
               {pricePerDay.toFixed(2)}/day × {qtyNumber}{" "}
               {qtyNumber === 1 ? "item" : "items"}
@@ -383,7 +385,7 @@ const BookingCard = ({
             session.user.role !== "customer" ||
             String(session.user.id) === String(ownerId)
           }
-          className="h-12 w-full bg-emerald-600 hover:bg-emerald-700"
+          className="h-12 w-full"
         >
           Instant Checkout
         </Button>

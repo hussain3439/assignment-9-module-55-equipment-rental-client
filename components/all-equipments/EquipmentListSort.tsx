@@ -35,12 +35,12 @@ export function EquipmentListSort() {
 
   return (
     <div className="flex items-center gap-2">
-      <ListSortAscending className="size-5 shrink-0 text-gray-400" />
+      <ListSortAscending className="size-5 shrink-0 text-muted-foreground" />
       <Select value={searchParams.get("sort")} onValueChange={handleSortChange}>
-        <SelectTrigger className="h-10 w-64 border-[#e5e5e5] bg-white text-[#0f172a] focus:border-[#7a5af8]">
+        <SelectTrigger className="h-10 w-64">
           <SelectValue placeholder="Sort by" />
         </SelectTrigger>
-        <SelectContent className="border-[#e5e5e5] bg-white text-[#0f172a]">
+        <SelectContent>
           {SORT_OPTIONS.map((option) => (
             <SelectItem key={option.value} value={option.value}>
               {option.label}

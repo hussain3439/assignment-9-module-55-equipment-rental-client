@@ -28,11 +28,13 @@ function formatMoney(amount: number) {
   return `$${new Intl.NumberFormat("en-BD").format(amount)}`
 }
 
+// Semantic status colors are preserved: paid = success, unpaid = destructive,
+// cancelled = neutral. Pending/confirmed use brand attention colors.
 const statusStyles: Record<string, { badge: string; dot: string }> = {
-  unpaid: { badge: "bg-red-50 text-red-700", dot: "bg-red-500" },
-  paid: { badge: "bg-green-50 text-green-700", dot: "bg-green-500" },
-  pending: { badge: "bg-yellow-50 text-yellow-700", dot: "bg-yellow-500" },
-  confirmed: { badge: "bg-blue-50 text-blue-700", dot: "bg-blue-500" },
+  unpaid: { badge: "bg-destructive/20 text-destructive", dot: "bg-destructive" },
+  paid: { badge: "bg-green-100 text-green-700", dot: "bg-green-600" },
+  pending: { badge: "bg-accent/20 text-accent-foreground", dot: "bg-accent" },
+  confirmed: { badge: "bg-secondary/20 text-secondary-foreground", dot: "bg-secondary" },
   cancelled: { badge: "bg-slate-100 text-slate-600", dot: "bg-slate-400" },
 }
 
@@ -58,9 +60,9 @@ export function MyRentalsTable({ rentals, totalBookings }: { rentals: Booking[],
     return (
       <Card>
         <CardContent className="flex flex-col items-center gap-3 py-16 text-center">
-          <PackageOpen className="size-12 text-slate-300" />
-          <p className="font-medium text-slate-700">No bookings found</p>
-          <p className="text-sm text-slate-500">
+          <PackageOpen className="size-12 text-muted-foreground" />
+          <p className="font-medium text-foreground">No bookings found</p>
+          <p className="text-sm text-muted-foreground">
             Equipment you rent will appear here.
           </p>
         </CardContent>
@@ -79,7 +81,7 @@ export function MyRentalsTable({ rentals, totalBookings }: { rentals: Booking[],
       <CardContent className="overflow-x-auto p-0">
         <Table>
           <TableHeader>
-            <TableRow className="bg-slate-50 hover:bg-slate-50">
+            <TableRow className="bg-muted/50 hover:bg-muted/50">
               <TableHead className="pl-6">Equipment Name</TableHead>
               <TableHead>Rental Start Date</TableHead>
               <TableHead>Rental End Date</TableHead>
@@ -94,8 +96,8 @@ export function MyRentalsTable({ rentals, totalBookings }: { rentals: Booking[],
 
           <TableBody>
             {rentals.map((rental) => (
-              <TableRow key={rental._id} className="hover:bg-slate-50/70">
-                <TableCell className="pl-6 font-medium text-slate-900">
+              <TableRow key={rental._id} className="hover:bg-muted/50">
+                <TableCell className="pl-6 font-medium text-foreground">
                   {rental.equipmentName}
                 </TableCell>
 
@@ -123,14 +125,14 @@ export function MyRentalsTable({ rentals, totalBookings }: { rentals: Booking[],
                   rental.bookingStatus !== "cancelled" ? (
                     <Link
                       href={`/payments/${rental._id}`}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 transition-colors hover:border-violet-300 hover:bg-violet-100"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-primary/50 hover:bg-primary/20"
                     >
                       <CreditCard className="size-3.5" />
                       Pay Now
                       <ArrowUpRight className="size-3.5" />
                     </Link>
                   ) : (
-                    <span className="text-sm text-slate-400">—</span>
+                    <span className="text-sm text-muted-foreground">—</span>
                   )}
                 </TableCell>
               </TableRow>
